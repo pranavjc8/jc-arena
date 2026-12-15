@@ -1221,34 +1221,35 @@
       const cw = ueCanvas.width, ch = ueCanvas.height;
       const iw = img.naturalWidth, ih = img.naturalHeight;
       if (ch > cw) {
-        // Portrait mobile: fit full 16:9 width with ZERO left/right cropping, over a soft dark ambient backdrop!
-        const covScale = Math.max(cw / iw, ch / ih) * 1.08;
-        const cdw = iw * covScale, cdh = ih * covScale;
-        ueCtx.save();
-        ueCtx.globalAlpha = 0.26;
-        ueCtx.drawImage(img, (cw - cdw) * 0.5, (ch - cdh) * 0.5, cdw, cdh);
-        ueCtx.restore();
+        // Portrait mobile: fit full 16:9 width with ZERO left/right cropping over a clean twilight-charcoal gradient (no ghost duplicates)!
+        const bgG = ueCtx.createLinearGradient(0, 0, 0, ch);
+        bgG.addColorStop(0, '#071124');
+        bgG.addColorStop(0.45, '#09152a');
+        bgG.addColorStop(0.75, '#05070e');
+        bgG.addColorStop(1, '#040509');
+        ueCtx.fillStyle = bgG;
+        ueCtx.fillRect(0, 0, cw, ch);
 
         const fitZoom = 1.0 + (zoom - 1.0) * 0.35;
         const scale = (cw / iw) * fitZoom;
         const dw = iw * scale, dh = ih * scale;
         const dx = (cw - dw) * 0.5 + panX * cw * 0.35;
-        const dy = (ch - dh) * 0.45 + panY * ch * 0.25;
+        const dy = (ch - dh) * 0.44 + panY * ch * 0.22;
         ueCtx.drawImage(img, dx, dy, dw, dh);
 
-        // Soft seamless gradient feather at top & bottom of the 16:9 frame so it blends into the dark sky/floor
-        const fadeH = Math.max(24, dh * 0.14);
-        const topG = ueCtx.createLinearGradient(0, dy, 0, dy + fadeH);
-        topG.addColorStop(0, 'rgba(5, 6, 11, 0.92)');
-        topG.addColorStop(1, 'rgba(5, 6, 11, 0)');
+        // Soft seamless gradient feather at top & bottom of the 16:9 frame so it melts cleanly into the twilight sky/floor
+        const fadeH = Math.max(26, dh * 0.16);
+        const topG = ueCtx.createLinearGradient(0, dy - 2, 0, dy + fadeH);
+        topG.addColorStop(0, '#071124');
+        topG.addColorStop(1, 'rgba(7, 17, 36, 0)');
         ueCtx.fillStyle = topG;
         ueCtx.fillRect(0, dy - 2, cw, fadeH + 2);
 
-        const botG = ueCtx.createLinearGradient(0, dy + dh - fadeH, 0, dy + dh);
-        botG.addColorStop(0, 'rgba(5, 6, 11, 0)');
-        botG.addColorStop(1, 'rgba(5, 6, 11, 0.95)');
+        const botG = ueCtx.createLinearGradient(0, dy + dh - fadeH, 0, dy + dh + 2);
+        botG.addColorStop(0, 'rgba(5, 7, 14, 0)');
+        botG.addColorStop(1, '#05070e');
         ueCtx.fillStyle = botG;
-        ueCtx.fillRect(0, dy + dh - fadeH, cw, fadeH + 2);
+        ueCtx.fillRect(0, dy + dh - fadeH, cw, fadeH + 4);
       } else {
         const scale = Math.max(cw / iw, ch / ih) * zoom;
         const dw = iw * scale, dh = ih * scale;
