@@ -1,939 +1,2054 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JC Arena - The Future of Drone Entertainment</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Orbitron for headers, Inter for body -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JC ARENA — OM SPHERE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23050507' stroke='%2300c8ff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       JC ARENA — SINGLE-PORTAL DARK BLACK/CHARCOAL + BLUE & PURPLE NEON SYSTEM
+       Zero text clutter. Pure live Unreal Engine 5.8 Lumen visual portal +
+       real interactive 3D OM SPHERE gliding smoothly through every section.
+       ========================================================================= */
+    :root {
+      --bg: #050507;
+      --charcoal: #0e1015;
+      --surface: rgba(12, 13, 19, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #00c8ff;
+      --purple: #a855f7;
+      --neon-grad: linear-gradient(90deg, #00c8ff, #a855f7);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    <!-- AOS (Animate on Scroll) Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { background: var(--bg); overflow-x: hidden; }
+    .display { font-family: 'Orbitron', 'Rajdhani', sans-serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .btn-ico { width: 14px; height: 14px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-    <style>
-        :root {
-            --primary-blue: #00aaff;
-            --primary-purple: #a855f7;
-            --dark-bg: #050510;
-            --light-bg: #0a0a1a;
-        }
-        body {
-            background-color: var(--dark-bg);
-            color: #e0e0e0;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        .font-orbitron {
-            font-family: 'Orbitron', sans-serif;
-        }
-        .neon-text {
-            text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue);
-        }
-        .neon-border {
-            border: 2px solid;
-            border-image: linear-gradient(to right, var(--primary-blue), var(--primary-purple)) 1;
-            box-shadow: 0 0 15px rgba(0, 170, 255, 0.5), 0 0 15px rgba(168, 85, 247, 0.5);
-        }
-        .glass-effect {
-            background: rgba(10, 10, 30, 0.6);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        /* --- HERO SCROLL & GAP FIX --- */
-        .hero-section-wrapper {
-            height: 200vh; /* Provides scroll space for the effect */
-        }
-        .hero-sticky-container {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow: hidden;
-        }
-        .hero-background {
-            background-image: url('https://i.ibb.co/m5Yr1qBf/Picsart-25-08-04-18-07-34-774.png');
-            background-size: contain;
-            background-position: center center;
-            background-repeat: no-repeat;
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1;
-            background-color: var(--dark-bg);
-            opacity: 1; /* Start with image visible */
-        }
-        .hero-content-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 2; 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(ellipse at center, rgba(5, 5, 16, 0.8) 0%, rgba(5, 5, 16, 1) 70%);
-        }
-        /* --- END HERO FIX --- */
+    /* Thin blue-to-purple neon scroll bar at very top */
+    #scroll-line {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 200;
+      background: var(--neon-grad);
+      box-shadow: 0 0 14px rgba(0, 200, 255, 0.65), 0 0 24px rgba(168, 85, 247, 0.45);
+    }
 
-        .spec-box {
-            background: linear-gradient(145deg, rgba(10, 10, 30, 0.5), rgba(20, 20, 40, 0.5));
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(0, 170, 255, 0.2);
-            border-radius: 0.75rem;
-            padding: 1rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        .spec-box:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 170, 255, 0.5);
-        }
-        .spec-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -80%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(0, 170, 255, 0.15), transparent);
-            transform: skewX(-25deg);
-            transition: left 0.6s ease;
-        }
-        .spec-box:hover::before {
-            left: 120%;
-        }
-        .section-heading {
-            text-shadow: 0 0 8px rgba(0, 170, 255, 0.5);
-        }
-        
-        /* Slideshow & Video Styles */
-        .slideshow-container, .video-container {
-            position: relative;
-            width: 100%;
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(0, 170, 255, 0.4);
-        }
-        .slideshow-container .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: opacity 1.5s ease-in-out;
-            opacity: 0;
-        }
-        .slideshow-container .slide.active {
-            opacity: 1;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none; /* Disables interaction with the iframe */
-        }
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-            background: transparent;
-        }
-        .aspect-ratio-16-9 {
-             padding-top: 56.25%; /* 16:9 Aspect Ratio */
-        }
-        .aspect-ratio-3-2 {
-             padding-top: 66.66%; /* 3:2 Aspect Ratio */
-        }
-        .slideshow-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            padding: 0.75rem;
-            cursor: pointer;
-            z-index: 10;
-            border-radius: 50%;
-            transition: background-color 0.3s ease;
-        }
-        .slideshow-btn:hover {
-            background-color: rgba(0, 170, 255, 0.7);
-        }
-        .prev-btn { left: 1rem; }
-        .next-btn { right: 1rem; }
+    /* =========================================================================
+       FIXED FULL-SCREEN LIVE UNREAL ENGINE 5.8 PORTAL + 3D OM SPHERE OVERLAY
+       ========================================================================= */
+    #portal-backdrop {
+      position: fixed; inset: 0; z-index: 1;
+      background: #050507; overflow: hidden;
+    }
+    #ue5-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    /* Subtle dark cinematic edge vignette so neon titles read cleanly */
+    .portal-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background:
+        radial-gradient(circle at 50% 48%, transparent 38%, rgba(5, 5, 7, 0.72) 100%),
+        linear-gradient(180deg, rgba(5, 5, 7, 0.52) 0%, transparent 18%, transparent 72%, rgba(5, 5, 7, 0.88) 100%);
+    }
+    /* Smooth charcoal dark veil that fades in only for the final OM SPHERE Studio stage */
+    #studio-veil {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: radial-gradient(circle at 50% 46%, #141622 0%, #07080d 62%, #040406 100%);
+      opacity: 0; transition: opacity 0.35s var(--ease);
+    }
 
-        /* Lightbox Styles */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            padding-top: 60px;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.9);
-            transition: opacity 0.3s ease;
-        }
-        .lightbox-content {
-            margin: auto;
-            display: block;
-            width: 80%;
-            max-width: 700px;
-            border-radius: 1rem;
-        }
-        .close-lightbox {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-        .close-lightbox:hover,
-        .close-lightbox:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
-        }
+    /* Foreground Real 3D OM SPHERE Canvas (glides along every section, interactive at final stage!) */
+    #om-overlay {
+      position: fixed; inset: 0; z-index: 15;
+      pointer-events: none;
+    }
+    #om-overlay.is-interactive {
+      pointer-events: auto;
+      cursor: grab;
+    }
+    #om-overlay.is-interactive:active { cursor: grabbing; }
+    #om-overlay canvas { width: 100%; height: 100%; display: block; }
 
-        /* Gemini AI Modal Styles */
-        #ai-modal {
-            transition: opacity 0.3s ease;
-        }
-        #ai-modal-content {
-            transition: transform 0.3s ease;
-        }
-        #ai-result h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            margin-bottom: 1rem;
-        }
-        #ai-result h4 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            margin-top: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-         #ai-result ul {
-            list-style-type: disc;
-            padding-left: 1.5rem;
-            color: #ccc;
-        }
-         #ai-result p {
-            color: #ccc;
-         }
-        .loader {
-            width: 48px;
-            height: 48px;
-            border: 5px solid #FFF;
-            border-bottom-color: var(--primary-purple);
-            border-radius: 50%;
-            display: inline-block;
-            box-sizing: border-box;
-            animation: rotation 1s linear infinite;
-        }
+    /* =========================================================================
+       MINIMAL FLOATING HEADER & RIGHT-EDGE SECTION RAIL
+       ========================================================================= */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 52px);
+      background: linear-gradient(180deg, rgba(5, 5, 7, 0.78), rgba(5, 5, 7, 0));
+      pointer-events: none;
+    }
+    header > * { pointer-events: auto; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+    }
+    .brand-emblem {
+      height: 34px; width: auto; display: block;
+      filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.35));
+    }
+    .brand-lockup {
+      height: 24px; width: auto; display: block;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
+    }
+    .header-meta {
+      display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+    }
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      background: rgba(10, 11, 16, 0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 200, 255, 0.36);
+      font-size: 0.65rem; color: #e2e8f0; letter-spacing: 0.06em;
+      transition: all 0.18s var(--ease);
+    }
+    .engine-pill:hover {
+      border-color: var(--blue); color: #fff;
+      box-shadow: 0 0 22px rgba(0, 200, 255, 0.35);
+      transform: translateY(-1px);
+    }
+    .engine-pill i {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      background: var(--blue); box-shadow: 0 0 8px var(--blue);
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px;
+      white-space: nowrap; flex-shrink: 0;
+      border-radius: 999px; text-decoration: none; font-size: 0.71rem; font-weight: 600;
+      color: #fff; background: rgba(14, 16, 24, 0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.18);
+      transition: all 0.2s var(--ease);
+    }
+    .nav-cta:hover {
+      border-color: var(--blue); box-shadow: 0 0 24px rgba(0, 200, 255, 0.35);
+      transform: translateY(-1px);
+    }
 
-        @keyframes rotation {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Franchise Tabs */
-        .franchise-tab {
-            background-color: transparent;
-            border: 2px solid var(--primary-blue);
-            color: var(--primary-blue);
-            transition: all 0.3s ease;
-        }
-        .franchise-tab.active, .franchise-tab:hover {
-            background-color: var(--primary-blue);
-            color: var(--dark-bg);
-            box-shadow: 0 0 15px var(--primary-blue);
-        }
-        .franchise-tab-content {
-            display: none;
-        }
-        .franchise-tab-content.active {
-            display: block;
-        }
+    /* Minimal Right-Side Vertical Zone Rail */
+    .zone-rail {
+      position: fixed; right: clamp(16px, 2.5vw, 34px); top: 50%; transform: translateY(-50%);
+      z-index: 90; display: flex; flex-direction: column; gap: 12px;
+    }
+    .rail-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(255, 255, 255, 0.22); cursor: pointer;
+      transition: all 0.28s var(--ease);
+    }
+    .rail-dot:hover { background: rgba(0, 200, 255, 0.75); }
+    .rail-dot.is-active {
+      height: 26px; background: var(--neon-grad);
+      box-shadow: 0 0 14px rgba(0, 200, 255, 0.65), 0 0 22px rgba(168, 85, 247, 0.45);
+    }
 
-    </style>
+    /* =========================================================================
+       SCROLL PORTAL SECTIONS (100% FULL-SCREEN VISUALS, ULTRA-MINIMAL COPY)
+       ========================================================================= */
+    main { position: relative; z-index: 25; pointer-events: none; }
+
+    .portal-section {
+      position: relative;
+      height: 70vh; min-height: 460px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 clamp(24px, 5vw, 72px) clamp(28px, 4.5vh, 52px);
+    }
+    .portal-section.is-hero {
+      height: 86vh; min-height: 580px;
+    }
+
+    .caption {
+      max-width: 540px;
+      opacity: 0.28; transform: translateY(18px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .portal-section.is-active .caption {
+      opacity: 1; transform: translateY(0);
+    }
+    .cap-index {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.70rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 10px;
+    }
+    .cap-line {
+      width: 34px; height: 1.5px; background: var(--neon-grad);
+      box-shadow: 0 0 10px rgba(0, 200, 255, 0.7);
+    }
+    .caption h1, .caption h2 {
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-weight: 700; line-height: 0.98; color: #fff;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+      margin-bottom: 10px;
+    }
+    .caption p {
+      font-size: clamp(0.92rem, 1.3vw, 1.06rem);
+      color: rgba(226, 232, 240, 0.86);
+      font-weight: 400; letter-spacing: -0.01em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+    .scroll-cue {
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.65);
+      animation: floatCue 2.2s ease-in-out infinite;
+    }
+    @keyframes floatCue { 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,6px);} }
+
+    /* =========================================================================
+       FINAL SECTION: INTERACTIVE 360° OM SPHERE DARK-NEON STUDIO STAGE
+       ========================================================================= */
+    .studio-section {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 88px clamp(24px, 5vw, 72px) 36px;
+      pointer-events: none;
+    }
+    .studio-head { max-width: 520px; }
+    .studio-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.02; margin-bottom: 8px; }
+    .studio-head p { font-size: 0.92rem; color: var(--muted); }
+
+    .studio-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; pointer-events: auto;
+    }
+    .dock {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(12, 13, 19, 0.82); backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 200, 255, 0.24);
+      box-shadow: 0 0 32px rgba(0, 200, 255, 0.10), 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+    .dock-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.18s var(--ease);
+    }
+    .dock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .dock-btn:active { transform: scale(0.96); }
+    .dock-btn.is-active {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(0, 200, 255, 0.22), rgba(168, 85, 247, 0.24));
+      border-color: rgba(0, 200, 255, 0.55);
+      box-shadow: 0 0 16px rgba(0, 200, 255, 0.24);
+    }
+    .dock-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.12); margin: 0 2px; }
+    .rpm-wrap {
+      display: inline-flex; align-items: center; gap: 8px; padding: 0 8px;
+      font-size: 0.68rem; color: var(--muted);
+    }
+    .rpm-wrap input[type=range] { width: 92px; accent-color: var(--blue); cursor: pointer; }
+
+    .contact-strip {
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(12, 13, 19, 0.80); backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.26);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .contact-strip a { color: #fff; text-decoration: none; transition: color 0.18s; }
+    .contact-strip a:hover { color: var(--blue); }
+
+    /* =========================================================================
+       POST-PORTAL DARK CHARCOAL + BLUE/PURPLE NEON VISUAL SHOWCASE BANDS
+       (08 Mega Flagship • 09 All OM Sphere Games • 10 Live LiDAR & 3DGS)
+       ========================================================================= */
+    .showcase-band {
+      position: relative; z-index: 30; pointer-events: auto;
+      background: linear-gradient(180deg, #07080d 0%, #0b0c13 50%, #06070b 100%);
+      border-top: 1px solid rgba(0, 200, 255, 0.14);
+      padding: clamp(64px, 8vw, 104px) clamp(22px, 5vw, 72px);
+    }
+    .band-inner { max-width: 1320px; margin: 0 auto; }
+    .band-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 18px; margin-bottom: 32px;
+    }
+    .band-head h2 { font-size: clamp(1.9rem, 3.6vw, 3.0rem); font-weight: 700; line-height: 1.02; color: #fff; }
+    .band-head p { color: var(--muted); font-size: 0.90rem; max-width: 460px; }
+
+    .metric-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+    }
+    .metric-chip {
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(14, 16, 24, 0.92);
+      border: 1px solid rgba(0, 200, 255, 0.22);
+      font-size: 0.72rem; color: #e2e8f0; letter-spacing: 0.05em;
+    }
+    .metric-chip b { color: var(--blue); font-weight: 600; }
+    .metric-chip.p { border-color: rgba(168, 85, 247, 0.30); }
+    .metric-chip.p b { color: var(--purple); }
+
+    .mega-hero-card {
+      position: relative; border-radius: 18px; overflow: hidden; cursor: zoom-in;
+      border: 1px solid rgba(0, 200, 255, 0.24);
+      background: #05060a; margin-bottom: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+    .mega-hero-card img { width: 100%; height: clamp(260px, 38vw, 480px); object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
+    .mega-hero-card:hover img { transform: scale(1.02); }
+    .mega-hero-tag {
+      position: absolute; top: 16px; left: 16px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(5, 6, 12, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 200, 255, 0.40);
+      font-size: 0.68rem; color: var(--blue); letter-spacing: 0.10em;
+    }
+
+    .thumb-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .thumb-card {
+      position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+      border: 1px solid var(--border); background: #090a10;
+      transition: transform 0.22s var(--ease), border-color 0.22s;
+    }
+    .thumb-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .thumb-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .thumb-card span {
+      display: block; padding: 7px 9px; font-size: 0.70rem; font-weight: 500;
+      color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tier-tabs { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(14, 16, 24, 0.9); border: 1px solid var(--border); margin-bottom: 18px; }
+    .tier-tab {
+      height: 30px; padding: 0 14px; border-radius: 999px; border: none;
+      background: transparent; color: var(--muted); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .tier-tab.is-active { background: var(--neon-grad); color: #050507; }
+    .franchise-bar {
+      margin-top: 18px; padding: 16px 20px; border-radius: 16px;
+      background: rgba(12, 14, 22, 0.92); border: 1px solid rgba(168, 85, 247, 0.28);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .franchise-stats { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 0.78rem; color: var(--muted); }
+    .franchise-stats strong { color: #fff; font-weight: 600; }
+    .franchise-stats .hi { color: var(--blue); }
+
+    /* Interactive Modals (UE 5.8 Portal, Official Video, AI Game Designer, Booking) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 450; display: none; align-items: center; justify-content: center;
+      background: rgba(4, 5, 10, 0.88); backdrop-filter: blur(18px); padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 720px; border-radius: 20px;
+      background: #0b0d15; border: 1px solid rgba(0, 200, 255, 0.32);
+      box-shadow: 0 0 48px rgba(0, 200, 255, 0.14), 0 28px 80px rgba(0, 0, 0, 0.85);
+      padding: 24px 26px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      color: #fff; font-size: 1rem; cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--blue); color: var(--blue); }
+    .ue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .ue-tile {
+      padding: 14px; border-radius: 14px; background: #07080e; border: 1px solid var(--border);
+    }
+    .ue-tile .k { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--blue); display: block; margin-bottom: 5px; }
+    .ue-tile h4 { font-size: 0.90rem; color: #fff; margin-bottom: 5px; }
+    .ue-tile p { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+    .cmd-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 10px; background: #05060a;
+      border: 1px solid rgba(168, 85, 247, 0.28); font-size: 0.71rem; color: #cbd5e1;
+      margin-top: 8px; overflow-x: auto;
+    }
+    .ai-form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .ai-form-row select, .inline-form input {
+      background: #06070c; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; color: #fff; font-family: inherit; font-size: 0.80rem;
+    }
+    .ai-output {
+      padding: 14px 16px; border-radius: 12px; background: rgba(0, 200, 255, 0.06);
+      border: 1px solid rgba(0, 200, 255, 0.28); font-size: 0.82rem; color: #e2e8f0; line-height: 1.5;
+    }
+    .inline-form {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    @media (max-width: 720px) { .ue-grid, .ai-form-row { grid-template-columns: 1fr; } }
+    .game-card {
+      border-radius: 16px; overflow: hidden; cursor: zoom-in;
+      background: #0d0f16; border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .game-card:hover {
+      transform: translateY(-4px); border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.16), 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .game-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .game-body { padding: 14px 16px 16px; }
+    .game-k { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; display: block; }
+    .game-card:nth-child(even) .game-k { color: var(--purple); }
+    .game-body h3 { font-size: 1.02rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .game-body p { font-size: 0.80rem; color: var(--muted); line-height: 1.45; }
+
+    /* Full-Width Live Interactive 3D WebGL LiDAR + 3D Gaussian Splatting Viewport */
+    .lidar-3dgs-stage {
+      position: relative; width: 100%; height: 480px; border-radius: 18px; overflow: hidden;
+      background: #04050a; border: 1px solid rgba(0, 200, 255, 0.28);
+      box-shadow: 0 0 42px rgba(0, 200, 255, 0.10), 0 24px 64px rgba(0, 0, 0, 0.78);
+      cursor: grab; margin-bottom: 18px;
+    }
+    .lidar-3dgs-stage:active { cursor: grabbing; }
+    .lidar-3dgs-stage canvas { width: 100%; height: 100%; display: block; }
+    .l3d-hud-top {
+      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 8;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      pointer-events: none;
+    }
+    .l3d-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(5, 6, 12, 0.82); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 200, 255, 0.38); font-size: 0.67rem; color: #e2e8f0; letter-spacing: 0.08em;
+    }
+    .l3d-badge.p { border-color: rgba(168, 85, 247, 0.45); color: #e9d5ff; }
+    .l3d-hud-bot {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 8;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      pointer-events: none;
+    }
+    .l3d-hud-bot > * { pointer-events: auto; }
+    .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .tech-panel {
+      border-radius: 16px; overflow: hidden;
+      background: #0c0d14; border: 1px solid rgba(0, 200, 255, 0.20);
+      display: flex; flex-direction: column;
+    }
+    .tech-panel.is-purple { border-color: rgba(168, 85, 247, 0.26); }
+    .tech-info { padding: 18px 20px 20px; }
+    .tech-info h3 { font-size: 1.12rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .tech-pts { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .tech-pts li {
+      display: flex; align-items: baseline; gap: 10px;
+      font-size: 0.82rem; color: var(--muted); line-height: 1.45;
+    }
+    .tech-pts li b { color: #fff; font-weight: 600; white-space: nowrap; }
+    .tech-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; transform: translateY(-2px); }
+    .tech-panel.is-purple .tech-dot { background: var(--purple); }
+
+    .apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .apps-grid .game-card img { width: 100%; height: 120px; object-fit: cover; }
+    .apps-grid .game-body { padding: 10px 11px 12px; }
+    .apps-grid .game-k { font-size: 0.58rem; margin-bottom: 3px; }
+    .apps-grid .game-body h3 { font-size: 0.82rem; margin-bottom: 3px; }
+    .apps-grid .game-body p { font-size: 0.70rem; line-height: 1.35; }
+    @media (max-width: 820px) { .apps-grid { grid-template-columns: repeat(2, 1fr); } .apps-grid .game-card img { height: 105px; } }
+    .game-card.is-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.45fr 1fr; align-items: stretch; }
+    .game-card.is-featured img { height: 100%; min-height: 250px; }
+    .game-card.is-featured .game-body { display: flex; flex-direction: column; justify-content: center; padding: 24px 26px; }
+    .game-card.is-featured .game-body h3 { font-size: 1.38rem; margin-bottom: 8px; }
+    .game-card.is-featured .game-body p { font-size: 0.88rem; }
+    @media (max-width: 820px) { .game-card.is-featured { grid-template-columns: 1fr; } .game-card.is-featured img { min-height: 190px; } }
+    .partner-hero {
+      border-radius: 18px; padding: clamp(18px, 2.6vw, 28px);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(0, 200, 255, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.16), transparent 48%),
+        linear-gradient(145deg, #0d101b 0%, #07080f 100%);
+      border: 1px solid rgba(0, 200, 255, 0.30);
+      box-shadow: 0 0 42px rgba(0, 200, 255, 0.09), 0 20px 54px rgba(0, 0, 0, 0.75);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center;
+    }
+    .partner-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 14px 0; }
+    .partner-kpi {
+      padding: 10px 12px; border-radius: 11px;
+      background: rgba(8, 10, 18, 0.85); border: 1px solid var(--border);
+    }
+    .partner-kpi strong { display: block; font-size: 0.96rem; color: var(--blue); margin-bottom: 2px; }
+    .partner-kpi.p strong { color: var(--purple); }
+    .partner-kpi span { font-size: 0.70rem; color: var(--muted); line-height: 1.32; display: block; }
+    .partner-form-box {
+      padding: 16px 18px; border-radius: 15px;
+      background: rgba(6, 7, 13, 0.92); border: 1px solid rgba(168, 85, 247, 0.32);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .partner-form-box input, .partner-form-box select {
+      width: 100%; background: #0c0e18; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 11px; color: #fff; font-family: inherit; font-size: 0.78rem;
+    }
+    .partner-form-box input:focus, .partner-form-box select:focus { outline: none; border-color: var(--blue); }
+    .partner-submit {
+      height: 36px; border-radius: 10px; border: none; cursor: pointer;
+      background: var(--neon-grad); color: #050507; font-weight: 700; font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.18s var(--ease), box-shadow 0.18s;
+    }
+    .partner-submit:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(0, 200, 255, 0.45); }
+    @media (max-width: 960px) { .partner-hero { grid-template-columns: 1fr; } .apps-grid { grid-template-columns: 1fr; } }
+
+    .site-footer {
+      position: relative; z-index: 30; pointer-events: auto;
+      background: #040407; border-top: 1px solid var(--border);
+      padding: 28px clamp(22px, 5vw, 72px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 0.76rem; color: var(--muted);
+    }
+    .site-footer a { color: #fff; text-decoration: none; }
+    .site-footer a:hover { color: var(--blue); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center;
+      background: rgba(5, 5, 8, 0.94); backdrop-filter: blur(16px); padding: 26px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box { max-width: 1240px; width: 100%; text-align: center; cursor: default; }
+    .lightbox-box img { max-width: 100%; max-height: 82vh; border-radius: 14px; border: 1px solid rgba(0, 200, 255, 0.35); }
+    .lightbox-cap { margin-top: 12px; color: #cbd5e1; font-size: 0.84rem; }
+
+    @media (max-width: 1080px) {
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+      .thumb-strip { grid-template-columns: repeat(3, 1fr); }
+      .tech-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .engine-pill { display: none; }
+      .zone-rail { right: 12px; }
+      .dock { border-radius: 18px; }
+      .contact-strip { border-radius: 16px; }
+      .games-grid, .thumb-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <div id="scroll-line"></div>
 
-    <!-- Header -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-3xl font-orbitron font-bold neon-text">JC ARENA</a>
-            <div class="hidden md:flex space-x-8 items-center">
-                <a href="#vision" class="hover:text-[var(--primary-blue)] transition duration-300">About</a>
-                <a href="#jc-sphere" class="hover:text-[var(--primary-blue)] transition duration-300">JC Sphere</a>
-                <a href="#arenas" class="hover:text-[var(--primary-blue)] transition duration-300">Arenas</a>
-                <a href="#games" class="hover:text-[var(--primary-blue)] transition duration-300">Games</a>
-                <a href="#franchise" class="hover:text-[var(--primary-blue)] transition duration-300">Franchise</a>
-                <a href="#contact" class="hover:text-[var(--primary-blue)] transition duration-300">Contact</a>
-            </div>
-            <button id="mobile-menu-button" class="md:hidden text-white"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden glass-effect">
-            <a href="#vision" class="block py-2 px-4 text-sm hover:bg-gray-700">About</a>
-            <a href="#jc-sphere" class="block py-2 px-4 text-sm hover:bg-gray-700">JC Sphere</a>
-            <a href="#arenas" class="block py-2 px-4 text-sm hover:bg-gray-700">Arenas</a>
-            <a href="#games" class="block py-2 px-4 text-sm hover:bg-gray-700">Games</a>
-            <a href="#franchise" class="block py-2 px-4 text-sm hover:bg-gray-700">Franchise</a>
-            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-700">Contact</a>
-        </div>
-    </header>
+  <!-- FIXED FULL-SCREEN REAL UNREAL ENGINE 5.8 LUMEN / TWINMOTION PATH TRACER PORTAL -->
+  <div id="portal-backdrop">
+    <canvas id="ue5-canvas"></canvas>
+    <video id="tm-video" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;"></video>
+    <div class="portal-vignette"></div>
+    <div id="studio-veil"></div>
+  </div>
 
-    <!-- Hero Section -->
-    <div class="hero-section-wrapper">
-        <div class="hero-sticky-container">
-            <div class="hero-background"></div>
-            <div class="hero-content-overlay text-center">
-                <div class="relative z-10 px-4">
-                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-orbitron font-black uppercase neon-text" data-aos="fade-down">The Future of Drone Entertainment</h1>
-                    <p class="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-gray-300" data-aos="fade-up" data-aos-delay="200">JC Arena is a pioneering venture poised to redefine interactive, technology-driven entertainment through a one-stop hub for drone games, learning, and tech play.</p>
-                    <a href="#vision" class="mt-10 inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-10 rounded-full text-lg transition duration-300 transform hover:scale-105" data-aos="zoom-in" data-aos-delay="400">Discover The Vision</a>
-                </div>
-            </div>
-        </div>
+  <!-- REAL 3D OM SPHERE GLIDING SMOOTHLY THROUGH EVERY SECTION -->
+  <div id="om-overlay"></div>
+
+  <header>
+    <a href="#s-0" class="brand" aria-label="JC ARENA">
+      <img src="./assets/brand/jc-emblem.png" alt="JC Aerospace Emblem" class="brand-emblem" />
+      <img src="./assets/brand/jc-arena-logo.svg?v=20261208_logo1" alt="JC ARENA" class="brand-lockup" />
+    </a>
+    <div class="header-meta">
+      <a href="#s-7" class="nav-cta" style="border-color:rgba(0,200,255,0.35);">
+        <svg class="btn-ico" viewBox="0 0 24 24"><path d="M3 18h18M4 18a8 8 0 0 1 16 0M12 10v8M7 13l5-3 5 3"/></svg>
+        Venues
+      </a>
+      <a href="#s-8" class="nav-cta" style="border-color:rgba(168,85,247,0.40);">
+        <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        Games
+      </a>
+      <a href="#s-9" class="nav-cta" style="border-color:rgba(0,200,255,0.35);">
+        <svg class="btn-ico" viewBox="0 0 24 24"><path d="M12 12l6-6M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/></svg>
+        LiDAR &amp; 3DGS
+      </a>
+      <a href="#s-10" class="nav-cta" style="border-color:rgba(168,85,247,0.40);">
+        <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        OM Apps
+      </a>
+      <a href="#s-11" class="nav-cta" style="border-color:rgba(0,200,255,0.50); background:linear-gradient(90deg, rgba(0,200,255,0.18), rgba(168,85,247,0.20));">
+        <svg class="btn-ico" viewBox="0 0 24 24"><path d="M16 11l2-2a3 3 0 0 0-4.2-4.2L11 7.5 8.2 4.8A3 3 0 0 0 4 9l7.5 7.5a2 2 0 0 0 2.8 0L20 10.8"/></svg>
+        Partner
+      </a>
+      <a href="https://jcaerospace.in/" target="_blank" rel="noopener" class="nav-cta" style="border-color:rgba(255,255,255,0.28);">
+        <svg class="btn-ico" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+        JC Aerospace
+      </a>
     </div>
+  </header>
 
-    <main class="relative z-10 bg-dark-bg"> <!-- Wrapper for the rest of the content -->
-        <!-- About/Vision Section -->
-        <section id="vision" class="py-20 md:py-32">
-            <div class="container mx-auto px-6">
-                <div class="text-center max-w-4xl mx-auto">
-                    <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-6 section-heading" data-aos="fade-up">A New Era of Immersive Experience</h2>
-                    <p class="text-lg text-gray-400" data-aos="fade-up" data-aos-delay="200">JC Arena capitalizes on the expanding drone industry by providing a safe, dedicated, and technologically advanced venue for everyone from families and tech enthusiasts to schools and corporate clients.</p>
-                </div>
-            </div>
-        </section>
+  <nav class="zone-rail" aria-label="Arena Sections">
+    <button type="button" class="rail-dot is-active" data-goto="0" title="Grand Entrance"></button>
+    <button type="button" class="rail-dot" data-goto="1" title="OM Sphere Football"></button>
+    <button type="button" class="rail-dot" data-goto="2" title="Neon Hoop Racing"></button>
+    <button type="button" class="rail-dot" data-goto="3" title="Drone-vs-Drone Laser Combat"></button>
+    <button type="button" class="rail-dot" data-goto="4" title="Glass VIP Skywalk"></button>
+    <button type="button" class="rail-dot" data-goto="5" title="Café, VR & STEM Lab"></button>
+    <button type="button" class="rail-dot" data-goto="6" title="OM Sphere 3D"></button>
+    <button type="button" class="rail-dot" data-goto="7" title="Mega & Urban Flagship Venues"></button>
+    <button type="button" class="rail-dot" data-goto="8" title="All OM Sphere Games"></button>
+    <button type="button" class="rail-dot" data-goto="9" title="LiDAR & Live 3DGS"></button>
+    <button type="button" class="rail-dot" data-goto="10" title="OM Sphere Industrial & Defense Apps"></button>
+    <button type="button" class="rail-dot" data-goto="11" title="Global Partnership & Franchise"></button>
+  </nav>
 
-        <!-- JC Sphere Section -->
-        <section id="jc-sphere" class="py-20 md:py-32 bg-light-bg">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                     <h2 class="text-4xl md:text-5xl font-orbitron font-bold section-heading" data-aos="fade-up">The <span class="text-blue-400">JC Sphere</span></h2>
-                </div>
-                <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
-                    <div data-aos="fade-right">
-                        <h3 class="text-3xl font-orbitron text-fuchsia-400 mb-4">JC Sphere in Action</h3>
-                        <p class="text-lg text-gray-300 mb-6">Experience the unparalleled agility and performance of the JC Sphere, engineered for the ultimate indoor flight experience.</p>
-                    </div>
-                    <div class="video-container aspect-ratio-16-9" data-aos="fade-left">
-                        <div class="video-overlay"></div>
-                        <iframe id="yt-player" src="https://www.youtube.com/embed/uR_hssDlCDs?enablejsapi=1&controls=0&modestbranding=1&rel=0"
-                            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                     <div class="relative" data-aos="fade-right">
-                        <img src="https://i.ibb.co/Fb5dqJBp/Picsart-25-08-02-03-13-12-372.png" alt="JC Sphere Features" class="w-full h-auto max-h-full object-contain rounded-lg">
-                    </div>
-                    <div id="sphere-text-content" class="space-y-4" data-aos="fade-left">
-                        <div class="spec-box">
-                            <h4 class="font-orbitron font-bold text-lg text-blue-300">Omni-Directional Propulsion</h4>
-                            <p class="text-sm text-gray-400 mt-1">Advanced octa-propulsion system for unparalleled 360-degree agility.</p>
-                        </div>
-                        <div class="spec-box">
-                            <h4 class="font-orbitron font-bold text-lg text-blue-300">Collision-Safe Armor</h4>
-                            <p class="text-sm text-gray-400 mt-1">Robust, lightweight aero poly-carbon spiral armor for intense indoor action.</p>
-                        </div>
-                        <div class="spec-box">
-                            <h4 class="font-orbitron font-bold text-lg text-blue-300">360° Hyperspectral Camera</h4>
-                            <p class="text-sm text-gray-400 mt-1">Integrated AR/VR compatible cameras for stunning first-person views.</p>
-                        </div>
-                        <div class="spec-box">
-                            <h4 class="font-orbitron font-bold text-lg text-blue-300">Quick-Swap Power Cells</h4>
-                            <p class="text-sm text-gray-400 mt-1">Modular batteries for minimal downtime and non-stop action.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Arenas Section -->
-        <section id="arenas" class="py-20 md:py-32">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold text-center mb-12 section-heading" data-aos="fade-up">World-Class <span class="neon-text">Venues</span></h2>
-                <div class="grid lg:grid-cols-2 gap-10 items-start">
-                    <div class="glass-effect p-6 rounded-2xl" data-aos="fade-left" data-aos-delay="200">
-                        <h3 class="text-3xl font-orbitron text-blue-400 mb-4 section-heading">Mega Flagship Arena</h3>
-                        <div class="slideshow-container aspect-ratio-3-2" id="mega-arena-slideshow">
-                            <img src="https://i.ibb.co/5xYQ36dw/Picsart-25-08-02-03-18-08-956.jpg" alt="Mega Flagship Arena Image 1" class="slide active">
-                            <img src="https://i.ibb.co/QvMYhyvQ/Picsart-25-08-02-01-59-13-992.png" alt="Mega Flagship Arena Image 2" class="slide">
-                            <img src="https://i.ibb.co/99m36vmB/Picsart-25-08-02-01-56-32-009.png" alt="Mega Flagship Arena Image 3" class="slide">
-                            <button class="slideshow-btn prev-btn" onclick="plusImageSlides(-1, 'mega-arena-slideshow')">&#10094;</button>
-                            <button class="slideshow-btn next-btn" onclick="plusImageSlides(1, 'mega-arena-slideshow')">&#10095;</button>
-                        </div>
-                        <p class="text-gray-300 mt-4">A monumental, 400,000 sq. ft. multi-story complex. A true destination featuring multiple arenas, expansive simulation zones, and a live e-sports broadcast hub.</p>
-                    </div>
-                    <div class="glass-effect p-6 rounded-2xl" data-aos="fade-right">
-                        <h3 class="text-3xl font-orbitron text-fuchsia-400 mb-4 section-heading">Flagship Arena</h3>
-                        <img src="https://i.ibb.co/4qkK1w3/Picsart-25-08-02-01-52-35-955.png" alt="Flagship Arena Layout" class="w-full rounded-lg mb-4 shadow-lg shadow-fuchsia-500/20">
-                        <p class="text-gray-300">Ideal for high-traffic urban locations, our 10,000 sq. ft. Flagship Arena is a hub of excitement, featuring main flight courts, VIP pods, and AR/VR simulation zones.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <main>
+    <section class="portal-section is-hero is-active" id="s-0" data-sec="0" style="padding:0 clamp(18px,3vw,42px) 54px; align-items:center; text-align:center;">
+      <div class="caption" style="max-width:720px; margin:0 auto;">
+        <h1 class="display" style="font-size:clamp(1.25rem, 2.5vw, 2.05rem); letter-spacing:0.08em; text-transform:uppercase; color:#f8fafc; text-shadow:0 4px 28px rgba(0,0,0,0.92), 0 0 18px rgba(0,200,255,0.45); margin-bottom:0;">The Future of Drone Entertainment</h1>
+      </div>
+      <div class="scroll-cue mono">SCROLL TO FLY-BY ↓</div>
+    </section>
 
-        <!-- Games Section -->
-        <section id="games" class="py-20 md:py-32 bg-light-bg">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-12 section-heading" data-aos="fade-up">An Unrivaled Slate of <span class="neon-text">Activities</span></h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="slideshow-container aspect-ratio-16-9" id="racing-slideshow">
-                            <img src="https://i.ibb.co/KxNGvMJP/Gemini-Generated-Image-mloww2mloww2mlow.png" alt="Drone Racing Image 1" class="slide active">
-                            <img src="https://i.ibb.co/M577R6t7/Gemini-Generated-Image-quur7squur7squur.png" alt="Drone Racing Image 2" class="slide">
-                        </div>
-                        <h3>Drone Racing</h3><p>Navigate high-speed, intricate obstacle courses with dynamic LED lighting and vacuum tube tunnels.</p>
-                    </div>
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="200">
-                        <img src="https://i.ibb.co/W4QKM3rf/Gemini-Generated-Image-p8ljeup8ljeup8lj.png" alt="Drone Football" class="w-full h-48 object-cover">
-                        <h3>Drone Football</h3><p>Engage in a fast-paced, strategic team game where precision flight and teamwork determine the winner.</p>
-                    </div>
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="300">
-                        <img src="https://i.ibb.co/pjxQT4ns/unnamed.png" alt="Capture the Flag" class="w-full h-48 object-cover">
-                        <h3>Capture the Flag</h3><p>A tactical game of aerial tag, requiring agility and strategic planning to outsmart opponents.</p>
-                    </div>
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="400">
-                        <img src="https://i.ibb.co/8nts4Ztm/Gemini-Generated-Image-z8os2qz8os2qz8os.png" alt="Drone Lazer Tag" class="w-full h-48 object-cover">
-                        <h3>Drone Lazer Tag</h3><p>An electrifying battle where drones fire laser beams in a complex, futuristic arena.</p>
-                    </div>
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="500">
-                        <img src="https://i.ibb.co/dsyHdLWb/Gemini-Generated-Image-m9asx8m9asx8m9as.png" alt="VR Drone Simulators" class="w-full h-48 object-cover">
-                        <h3>VR Simulators</h3><p>Learn to fly or compete in hyper-realistic virtual arenas.</p>
-                    </div>
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="600">
-                        <img src="https://i.ibb.co/HLXFC5rf/Gemini-Generated-Image-k65z3k65z3k65z3k.png" alt="STEM Workshops" class="w-full h-48 object-cover">
-                        <h3>STEM Workshops</h3><p>Educational programs for all skill levels.</p>
-                    </div>
-                     <!-- AI Game Designer Card -->
-                    <div class="activity-card" data-aos="fade-up" data-aos-delay="700">
-                        <img src="https://i.ibb.co/YBqWwLmh/Gemini-Generated-Image-d7oerad7oerad7oe.png" alt="AI Game Designer" class="w-full h-48 object-cover">
-                        <div class="p-4 flex flex-col flex-grow">
-                            <h3 class="text-purple-400">✨ AI Game Designer</h3>
-                            <p class="flex-grow">Have an idea? Let our AI design a unique drone game for you!</p>
-                            <button id="open-ai-modal" class="mt-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-2 px-6 rounded-full transition duration-300">
-                                Design a Game
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <style>.activity-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; text-align: center; transition: all 0.3s ease; overflow: hidden; display: flex; flex-direction: column;} .activity-card:hover { transform: translateY(-10px); background: rgba(0, 170, 255, 0.1); border-color: var(--primary-blue); } .activity-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; } .activity-card p { color: #ccc; margin-bottom: 1rem; padding: 0 1rem; }</style>
+    <section class="portal-section" id="s-1" data-sec="1">
+      <div class="caption">
+        <div class="cap-index mono"><span class="cap-line"></span> 02 / MAIN STADIUM</div>
+        <h2 class="display">OM SPHERE FOOTBALL</h2>
+        <p>5v5 full-contact aerial court under glowing goal hoops.</p>
+      </div>
+    </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="py-20 md:py-32">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold text-center mb-12 section-heading" data-aos="fade-up">Experience the Arena</h2>
-                <div class="slideshow-container aspect-ratio-3-2" id="experience-slideshow">
-                    <img src="https://i.ibb.co/fY7nCxV3/Gemini-Generated-Image-phfrurphfrurphfr.png" alt="Experience Image 1" class="slide active">
-                    <img src="https://i.ibb.co/G47J4qt9/jca.png" alt="Experience Image 2" class="slide">
-                </div>
-            </div>
-        </section>
+    <section class="portal-section" id="s-2" data-sec="2">
+      <div class="caption">
+        <div class="cap-index mono"><span class="cap-line"></span> 03 / WEST RACING WING</div>
+        <h2 class="display">NEON TUBE RACING</h2>
+        <p>Carbon hex gates and clear fly-through tunnels.</p>
+      </div>
+    </section>
 
-        <!-- Gallery Section -->
-        <section id="gallery" class="py-20 md:py-32 bg-light-bg">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold text-center mb-12 section-heading" data-aos="fade-up">Concept <span class="neon-text">Gallery</span></h2>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="gallery-item" data-aos="zoom-in"><img src="https://i.ibb.co/bjKzz3SF/cool-jca.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100"><img src="https://i.ibb.co/HL1FCbL0/Drone-in-Futuristic-Neon-Arena-Copy.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200"><img src="https://i.ibb.co/0jLm5dyV/Futuristic-Drone-Racing-Arena.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300"><img src="https://i.ibb.co/nsj55Z9q/Futuristic-Drone-with-Ejected-Battery.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400"><img src="https://i.ibb.co/s9Qvr4XS/Gemini-Generated-potter.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500"><img src="https://i.ibb.co/pjHK3qfH/JC-Sphere-Drone-in-Lattice-Frame-with-topological-optimization.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600"><img src="https://i.ibb.co/84f2D505/JC-SPHERE-Drone-Model-vs-Schematic.png" alt="Gallery Image" class="gallery-img"></div>
-                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="700"><img src="https://i.ibb.co/4gmdg3F2/jcs-ok.png" alt="Gallery Image" class="gallery-img"></div>
-                </div>
-            </div>
-        </section>
-        <style>.gallery-item { overflow: hidden; border-radius: 1rem; cursor: pointer; } .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; } .gallery-item:hover .gallery-img { transform: scale(1.1); }</style>
+    <section class="portal-section" id="s-3" data-sec="3">
+      <div class="caption">
+        <div class="cap-index mono"><span class="cap-line"></span> 04 / DRONE-VS-DRONE LASER ARENA</div>
+        <h2 class="display">OM SPHERE LASER COMBAT</h2>
+        <p>Onboard drone-mounted lasers—OM SPHEREs duel rival drones around glowing neon bunkers.</p>
+      </div>
+    </section>
 
-        <!-- Franchise Section -->
-        <section id="franchise" class="py-20 md:py-32">
-            <div class="container mx-auto px-6">
-                <div class="text-center max-w-4xl mx-auto mb-16">
-                    <h2 class="text-4xl md:text-5xl font-orbitron font-bold mb-4 section-heading" data-aos="fade-up">Partnership & Franchise</h2>
-                    <p class="text-xl text-purple-400 font-orbitron" data-aos="fade-up" data-aos-delay="100">Bring the Future of Flight to Your City</p>
-                    <p class="text-lg text-gray-400 mt-4" data-aos="fade-up" data-aos-delay="200">Our mission is to make drones fun, safe, and accessible to everyone — while creating a profitable, scalable business model for our partners.</p>
-                </div>
+    <section class="portal-section" id="s-4" data-sec="4">
+      <div class="caption">
+        <div class="cap-index mono"><span class="cap-line"></span> 05 / LEVEL-2 MEZZANINE</div>
+        <h2 class="display">GLASS VIP SKYWALK</h2>
+        <p>Elevated spectator lounge above every flight court.</p>
+      </div>
+    </section>
 
-                <!-- Why Partner With Us -->
-                <div class="mb-16">
-                    <h3 class="text-3xl font-orbitron text-center text-blue-400 mb-10 section-heading" data-aos="fade-up">Why Partner With Us?</h3>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="spec-box text-center p-6" data-aos="fade-up" data-aos-delay="100">
-                            <h4 class="font-orbitron font-bold text-xl text-white mb-2">Proven Concept</h4>
-                            <p class="text-gray-400">A unique blend of entertainment & education.</p>
-                        </div>
-                        <div class="spec-box text-center p-6" data-aos="fade-up" data-aos-delay="200">
-                            <h4 class="font-orbitron font-bold text-xl text-white mb-2">Growing Market</h4>
-                            <p class="text-gray-400">Drone sports & learning are booming worldwide.</p>
-                        </div>
-                        <div class="spec-box text-center p-6" data-aos="fade-up" data-aos-delay="300">
-                            <h4 class="font-orbitron font-bold text-xl text-white mb-2">High Repeat Value</h4>
-                            <p class="text-gray-400">Games and workshops encourage customer retention.</p>
-                        </div>
-                        <div class="spec-box text-center p-6" data-aos="fade-up" data-aos-delay="400">
-                            <h4 class="font-orbitron font-bold text-xl text-white mb-2">Tech-Driven Attraction</h4>
-                            <p class="text-gray-400">AR/VR, live leaderboards, and AI safety nets.</p>
-                        </div>
-                    </div>
-                </div>
+    <section class="portal-section" id="s-5" data-sec="5">
+      <div class="caption">
+        <div class="cap-index mono"><span class="cap-line"></span> 06 / NORTH CONCOURSE</div>
+        <h2 class="display">VR PARK &amp; STEM LAB</h2>
+        <p>Unreal Engine 5.8 VR pods, café, and 6DoF drone lab.</p>
+      </div>
+    </section>
 
-                <!-- Interactive Franchise Formats -->
-                <div class="mb-16" data-aos="fade-up">
-                    <h3 class="text-3xl font-orbitron text-center text-blue-400 mb-10 section-heading">Franchise Formats</h3>
-                    <div class="flex justify-center mb-8 space-x-2 md:space-x-4">
-                        <button class="franchise-tab font-orbitron font-bold py-3 px-6 rounded-full" data-tab="flagship">Flagship</button>
-                        <button class="franchise-tab font-orbitron font-bold py-3 px-6 rounded-full" data-tab="mega">Mega Flagship</button>
-                    </div>
-                    <div class="glass-effect p-8 rounded-2xl min-h-[200px]">
-                        <div id="flagship" class="franchise-tab-content">
-                            <h4 class="font-orbitron font-bold text-2xl text-purple-400 mb-4">Flagship Arena</h4>
-                            <p class="font-bold text-lg text-gray-300 mb-4">7,500–8,500 sq. ft.</p>
-                            <p class="text-gray-400">Ideal for prime city locations. Includes Main Flight Arena, VIP Pods, AR/VR Zones, STEM classrooms, Café & Store.</p>
-                        </div>
-                        <div id="mega" class="franchise-tab-content">
-                            <h4 class="font-orbitron font-bold text-2xl text-purple-400 mb-4">Mega Flagship Arena</h4>
-                            <p class="font-bold text-lg text-gray-300 mb-4">400,000 sq. ft.</p>
-                            <p class="text-gray-400">A multi-level entertainment & learning complex for metro cities, capable of hosting major tournaments, expos, and large-scale training programs.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Investment & Support -->
-                <div class="grid md:grid-cols-2 gap-8 mb-16">
-                    <div class="glass-effect p-8 rounded-2xl" data-aos="fade-up">
-                        <h3 class="text-2xl font-orbitron text-blue-400 mb-6 section-heading">Investment & Returns</h3>
-                        <ul class="space-y-4 text-gray-300">
-                            <li><strong>ROI Period:</strong> 12 months</li>
-                            <li><strong>Revenue Streams:</strong> Ticket sales, training programs, F&B, merchandise, corporate events.</li>
-                        </ul>
-                    </div>
-                    <div class="glass-effect p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
-                        <h3 class="text-2xl font-orbitron text-blue-400 mb-6 section-heading">Support We Provide</h3>
-                        <ul class="space-y-4 text-gray-300">
-                            <li>Site Selection & Layout Planning</li>
-                            <li>Turnkey Setup & Equipment Supply</li>
-                            <li>Staff Recruitment & Training</li>
-                            <li>Marketing & Launch Support</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Next Steps -->
-                <div class="text-center">
-                     <h3 class="text-3xl font-orbitron text-center text-blue-400 mb-6 section-heading" data-aos="fade-up">Ready to Partner?</h3>
-                     <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">Take the next step and bring the future of entertainment to your city. Get in touch to receive our detailed franchise proposal.</p>
-                     <a href="#contact" class="mt-2 inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-10 rounded-full text-lg transition duration-300 transform hover:scale-105" data-aos="zoom-in" data-aos-delay="200">Submit Your Interest</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 md:py-32 bg-light-bg">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl md:text-5xl font-orbitron font-bold text-center mb-12 section-heading" data-aos="fade-up">Get In <span class="neon-text">Touch</span></h2>
-                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-                    <!-- Contact Form -->
-                    <div class="glass-effect p-8 rounded-2xl" data-aos="fade-right">
-                        <h3 class="text-2xl font-orbitron text-white mb-6">Send Us a Message</h3>
-                        <form id="contact-form" novalidate>
-                            <div class="mb-4">
-                                <label for="name" class="block text-gray-400 mb-2 text-left">Name</label>
-                                <input type="text" id="name" name="name" required class="w-full bg-gray-900/50 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 transition placeholder:text-gray-500" placeholder="Enter your name">
-                            </div>
-                            <div class="mb-4">
-                                <label for="email" class="block text-gray-400 mb-2 text-left">Email</label>
-                                <input type="email" id="email" name="email" required class="w-full bg-gray-900/50 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 transition placeholder:text-gray-500" placeholder="Enter your email address">
-                            </div>
-                            <div class="mb-6">
-                                <label for="message" class="block text-gray-400 mb-2 text-left">Message</label>
-                                <textarea id="message" name="message" rows="5" required class="w-full bg-gray-900/50 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 transition placeholder:text-gray-500" placeholder="How can we help?"></textarea>
-                            </div>
-                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 transform hover:scale-105">
-                                Send Message
-                            </button>
-                        </form>
-                        <div id="form-status" class="mt-4 text-center h-6"></div>
-                    </div>
-                    <!-- Contact Info -->
-                    <div class="text-gray-300" data-aos="fade-left">
-                         <h3 class="text-2xl font-orbitron text-white mb-6">Contact Information</h3>
-                         <p class="mb-8 text-lg text-gray-400">Have a question or want to book an event? Reach out to us. We’re excited to help you experience the future of entertainment.</p>
-                         <div class="space-y-6">
-                            <div class="flex items-start">
-                               <svg class="w-7 h-7 mr-4 mt-1 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                               <div>
-                                    <h4 class="font-bold text-lg text-white">Location</h4>
-                                    <p class="text-gray-400">Bengaluru</p>
-                               </div>
-                            </div>
-                             <div class="flex items-start">
-                               <svg class="w-7 h-7 mr-4 mt-1 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                               <div>
-                                    <h4 class="font-bold text-lg text-white">Email</h4>
-                                    <p class="text-gray-400 hover:text-blue-400 transition"><a href="mailto:jcarenadrones@gmail.com">jcarenadrones@gmail.com</a></p>
-                               </div>
-                            </div>
-                             <div class="flex items-start">
-                               <svg class="w-7 h-7 mr-4 mt-1 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                               <div>
-                                    <h4 class="font-bold text-lg text-white">Phone</h4>
-                                    <p class="text-gray-400">+91 8660734236</p>
-                               </div>
-                            </div>
-                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-12 bg-black/50">
-            <div class="container mx-auto px-6 text-center text-gray-500">
-                <p class="text-2xl font-orbitron font-bold text-white mb-4">JC ARENA</p>
-                <p>&copy; 2025 JC ARENA. All Rights Reserved. The Future of Drone Entertainment is Here.</p>
-            </div>
-        </footer>
-    </main>
-
-    <!-- Gemini AI Modal -->
-    <div id="ai-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 hidden opacity-0">
-        <div id="ai-modal-content" class="glass-effect rounded-2xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto transform scale-95">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-2xl font-orbitron neon-text">✨ AI Game Designer</h2>
-                <button id="close-ai-modal" class="text-gray-400 hover:text-white text-3xl">&times;</button>
-            </div>
-            <div>
-                <label for="ai-prompt" class="block text-gray-300 mb-2">Enter a few keywords for your game (e.g., sci-fi, team battle, capture the flag):</label>
-                <input type="text" id="ai-prompt" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 transition placeholder:text-gray-500" placeholder="e.g., underwater race, crystal hunt">
-                <button id="generate-ai-game" class="w-full mt-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300">
-                    Generate Game Concept
-                </button>
-            </div>
-            <div id="ai-result-container" class="mt-6 min-h-[200px]">
-                <div id="ai-loader" class="hidden justify-center items-center h-full">
-                    <div class="loader"></div>
-                </div>
-                <div id="ai-result"></div>
-            </div>
+    <section class="studio-section" id="s-6" data-sec="6">
+      <div class="studio-head">
+        <div class="cap-index mono"><span class="cap-line"></span> 07 / FLAGSHIP HARDWARE</div>
+        <h2 class="display">OM SPHERE 8M</h2>
+        <p class="mono" style="font-size:0.74rem; letter-spacing:0.05em; margin-bottom:12px;">SPECS: 6DoF • OCTA-PROPULSION • AERO POLY-CARBON ARMOR • 360° HYPERSPECTRAL CAM • QUICK-SWAP CELLS</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; pointer-events:auto;">
+          <button type="button" class="nav-cta" id="open-video-modal" style="cursor:pointer; border-color:rgba(0,200,255,0.5);">▶ Watch Official Flight Video</button>
         </div>
+      </div>
+
+      <div class="studio-bottom">
+        <div class="dock">
+          <button type="button" class="dock-btn is-active" id="m-hover">
+            <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
+            Hover
+          </button>
+          <button type="button" class="dock-btn" id="m-flip">
+            <svg class="btn-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></svg>
+            360° Flip
+          </button>
+          <button type="button" class="dock-btn" id="m-floor">
+            <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M3 20h18"/></svg>
+            Floor Roll
+          </button>
+          <span class="dock-sep"></span>
+          <button type="button" class="dock-btn is-active" data-led="blue">Neon Blue</button>
+          <button type="button" class="dock-btn" data-led="purple">Neon Purple</button>
+          <button type="button" class="dock-btn" data-led="cyan">Ice Cyan</button>
+          <span class="dock-sep"></span>
+          <div class="rpm-wrap mono">
+            <span>RPM</span>
+            <input type="range" id="rpm-slider" min="0" max="100" value="58" />
+            <span id="rpm-val" style="min-width:34px; color:#fff;">58%</span>
+          </div>
+        </div>
+
+        <div class="contact-strip mono">
+          <a href="#s-7" style="color:var(--blue);">Venues &amp; Franchise ↓</a>
+          <span>·</span>
+          <a href="#s-8">All 7 Activities</a>
+          <span>·</span>
+          <a href="#s-9" style="color:var(--purple);">LiDAR &amp; 3DGS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 // MEGA FLAGSHIP & FLAGSHIP FRANCHISE SHOWCASE -->
+    <section class="showcase-band" id="s-7" data-sec="7">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <div class="cap-index mono"><span class="cap-line"></span> 08 / WORLD-CLASS VENUES &amp; FRANCHISE</div>
+            <h2 class="display" id="tier-title">Mega Flagship Complex</h2>
+          </div>
+          <p id="tier-desc">Monumental 400,000 sq. ft. multi-story destination with multiple OM Sphere courts, VIP skywalks, VR simulation zones &amp; live esports broadcast hub.</p>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div class="tier-tabs">
+            <button type="button" class="tier-tab is-active" id="tab-mega">Mega Flagship (400,000 sq. ft. • Dome)</button>
+            <button type="button" class="tier-tab" id="tab-dome">Geodesic Dome Exterior</button>
+            <button type="button" class="tier-tab" id="tab-flagship">Urban Flagship (10,000 sq. ft. • 1 Level)</button>
+          </div>
+          <div class="metric-bar mono" id="tier-metrics" style="margin-bottom:14px;">
+            <span class="metric-chip"><b>3 Stories</b> • Geodesic Glass Dome</span>
+            <span class="metric-chip p"><b>2,500-Seat</b> 360° Championship Bowl</span>
+            <span class="metric-chip"><b>AR/VR Deck</b> + STEM Workshop &amp; Repair Bay</span>
+          </div>
+        </div>
+
+        <div class="mega-hero-card" id="tier-hero-card" data-lb="./assets/mega/mega_400k_photorealistic.jpg?v=20261208_real2" data-cap="JC Arena 400,000 sq. ft. Geodesic Dome Mega Flagship Complex — 360° Championship Bowl, Spiraling Racing Tubes, Drone-vs-Drone Laser Arena, VIP Pods, AR/VR Simulation Zone & STEM University.">
+          <span class="mega-hero-tag mono" id="tier-hero-tag">400,000 SQ. FT. • GEODESIC DOME MEGA FLAGSHIP</span>
+          <img id="tier-hero-img" src="./assets/mega/mega_400k_photorealistic.jpg?v=20261208_real2" alt="JC Arena 400,000 sq ft Mega Flagship Complex" loading="lazy" />
+        </div>
+
+        <div class="thumb-strip">
+          <div class="thumb-card" data-lb="./assets/official/jc_dome_hero_4k.jpg?v=20261215_v2" data-cap="01 // Iconic JC ARENA Geodesic Glass Dome Exterior & Sculpted Wave Entrance.">
+            <img src="./assets/official/jc_dome_hero_4k.jpg?v=20261215_v2" alt="JC Arena Geodesic Glass Dome" loading="lazy" />
+            <span>01 Dome Exterior</span>
+          </div>
+          <div class="thumb-card" data-lb="./assets/panos/pano_02_football.jpg?v=20261208_omonly2" data-cap="02 // 5v5 OM Sphere Football Stadium & Overhead 3DGS Jumbotron.">
+            <img src="./assets/panos/pano_02_football.jpg?v=20261208_omonly2" alt="OM Sphere Football" loading="lazy" />
+            <span>02 Football</span>
+          </div>
+          <div class="thumb-card" data-lb="./assets/panos/pano_03_racing.jpg?v=20261208_omonly2" data-cap="03 // West Neon OM Sphere Racing — Carbon Hex Gates & Clear Acrylic Vacuum Tubes.">
+            <img src="./assets/panos/pano_03_racing.jpg?v=20261208_omonly2" alt="Neon Tube Racing" loading="lazy" />
+            <span>03 Tube Racing</span>
+          </div>
+          <div class="thumb-card" data-lb="./assets/official/om_drone_lasertag.jpg?v=20261214_om100" data-cap="04 // Drone-vs-Drone Onboard Laser Tag — Exact 8-Motor OM SPHEREs Firing Integrated Onboard Lasers.">
+            <img src="./assets/official/om_drone_lasertag.jpg?v=20261214_om100" alt="OM Sphere Onboard Drone Laser Tag" loading="lazy" />
+            <span>04 Drone Laser Tag</span>
+          </div>
+          <div class="thumb-card" data-lb="./assets/panos/pano_05_vip.jpg?v=20261208_omonly2" data-cap="05 // Level-2 Glass VIP Spectator Mezzanine Overlooking the Stadium.">
+            <img src="./assets/panos/pano_05_vip.jpg?v=20261208_omonly2" alt="VIP Mezzanine" loading="lazy" />
+            <span>05 VIP Skywalk</span>
+          </div>
+          <div class="thumb-card" data-lb="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" data-cap="06 // North Concourse — JC Cyber Cafeteria, 6 VR Simulator Pods & Glass STEM Lab.">
+            <img src="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" alt="Cafeteria VR STEM Lab" loading="lazy" />
+            <span>06 Café, VR &amp; STEM</span>
+          </div>
+        </div>
+
+        <div class="franchise-bar">
+          <div class="franchise-stats">
+            <div><strong class="hi">Revenue Streams:</strong> Tickets · STEM Training · F&amp;B · Pro Store · Corporate Events</div>
+            <div><strong class="hi">Partner Support:</strong> Site Layout · OM Sphere Supply · Staff Training · Launch Marketing</div>
+          </div>
+          <a href="#s-11" class="nav-cta" style="border-color:rgba(0,200,255,0.5);">
+            <svg class="btn-ico" viewBox="0 0 24 24"><path d="M16 11l2-2a3 3 0 0 0-4.2-4.2L11 7.5 8.2 4.8A3 3 0 0 0 4 9l7.5 7.5a2 2 0 0 0 2.8 0L20 10.8"/></svg>
+            Partner / Franchise →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 // COMPLETE SLATE OF OM SPHERE ACTIVITIES (ALL 7 FROM JCAEROSPACE.IN) -->
+    <section class="showcase-band" id="s-8" data-sec="8">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <div class="cap-index mono"><span class="cap-line"></span> 09 / OM SPHERE ACTIVITIES</div>
+            <h2 class="display">Built Exclusively for OM Sphere</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="nav-cta" id="open-ai-designer" style="cursor:pointer; border-color:rgba(168,85,247,0.65);">✦ AI Game Designer</button>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <div class="game-card is-featured" data-lb="./assets/official/om_hyper_circuit.jpg?v=20261215_v4" data-cap="OM Hyper-Circuit — Multi-level 3D neon sky-tracks, banked air-ramps, and vertical halo checkpoint rings inside the illuminated Geodesic Glass Dome.">
+            <img src="./assets/official/om_hyper_circuit.jpg?v=20261215_v4" alt="OM Hyper-Circuit Geodesic Dome Arena" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">FLAGSHIP DOME CIRCUIT • NEW</span>
+              <h3 class="display">OM Hyper-Circuit</h3>
+              <p>Race 3D-elevated neon sky-tracks, banked figure-8 air-ramps, and glowing vertical halo rings under the illuminated Geodesic Glass Dome.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/panos/pano_02_football.jpg?v=20261208_omonly2" data-cap="5v5 OM Sphere Drone Football — Full-contact aerial ramming, zero-G energy orb & glowing goal hoops.">
+            <img src="./assets/panos/pano_02_football.jpg?v=20261208_omonly2" alt="5v5 OM Sphere Football" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">5v5 FULL-CONTACT</span>
+              <h3 class="display">OM Sphere Football</h3>
+              <p>Ram rivals mid-air and score through suspended neon goal hoops.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/panos/pano_03_racing.jpg?v=20261208_omonly2" data-cap="Neon Hoop & Vacuum-Tube Racing — 0.01 s IR timing gates, glowing circular hoops & clear fly-through vacuum tubes.">
+            <img src="./assets/panos/pano_03_racing.jpg?v=20261208_omonly2" alt="Neon Hoop & Tube Racing" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">0.01 S IR SPLITS</span>
+              <h3 class="display">Neon Hoop &amp; Tube Racing</h3>
+              <p>Thread glowing rings, carbon hex gates, and crystal-clear vacuum tunnels.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_drone_ctf.jpg?v=20261214_om100" data-cap="Drone-vs-Drone Capture the Flag — Blue & Purple OM SPHERE squads battle around the central holographic beacon under the Geodesic Glass Dome.">
+            <img src="./assets/official/om_drone_ctf.jpg?v=20261214_om100" alt="OM Sphere Capture the Flag" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">DRONE SQUAD CTF</span>
+              <h3 class="display">Capture the Flag</h3>
+              <p>Outmaneuver opposing OM SPHERE squads to seize the holographic arena beacon.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_drone_lasertag.jpg?v=20261215_v4" data-cap="OM Sphere Onboard Drone Laser Tag — True-scale 440mm OM SPHEREs weaving through stealth bunkers, smoked-glass shields, hanging portals & floor-roll ambush tunnels.">
+            <img src="./assets/official/om_drone_lasertag.jpg?v=20261215_v4" alt="OM Sphere Onboard Drone Laser Tag" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">ONBOARD DRONE LASERS</span>
+              <h3 class="display">Drone-vs-Drone Laser Tag</h3>
+              <p>Weave through stealth bunkers, smoked-glass shields &amp; floor-roll tunnels firing coded onboard drone lasers.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" data-cap="JC Cyber Cafeteria, OpenXR VR Simulator Pods & Pro Store — Train on exact ArduPilot 6DoF physics inside 1:1 VR stadium twins.">
+            <img src="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" alt="Cafeteria & VR Simulators" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">CYBER CAFÉ + OPENXR VR</span>
+              <h3 class="display">Cafeteria &amp; VR Simulators</h3>
+              <p>Relax at the artisan Cyber Café and compete in 1:1 ArduPilot VR simulator pods.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_stem_workshop.jpg?v=20261214_om100" data-cap="STEM Aerospace Workshops — Hands-on 6DoF OM SPHERE engineering, diagnostic cradles & clear vacuum-tube flight court.">
+            <img src="./assets/official/om_stem_workshop.jpg?v=20261214_om100" alt="OM Sphere STEM Workshops" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">SCHOOLS &amp; CORPORATE</span>
+              <h3 class="display">STEM Workshops</h3>
+              <p>Build, code &amp; test real 6DoF OM SPHERE drones under the geodesic glass dome.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 // LIVE 3D RENDER: LIDAR + LIVE 3D GAUSSIAN SPLATTING (3DGS) -->
+    <section class="showcase-band" id="s-9" data-sec="9">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <div class="cap-index mono"><span class="cap-line"></span> 10 / LIVE 3D SPATIAL ENGINE</div>
+            <h2 class="display">LiDAR + Live 3D Gaussian Splatting</h2>
+          </div>
+          <p>Switch live between <strong>FPV (First-Person Drone View)</strong>, <strong>3rd-Person Chase View</strong>, and <strong>360° Bullet-Time</strong> powered by overhead LiDAR + Live 3D Gaussian Splatting.</p>
+        </div>
+
+        <!-- LIVE REAL-TIME 3D THREE.JS LIDAR + 3DGS VOLUMETRIC RENDER -->
+        <div class="lidar-3dgs-stage" id="lidar-3dgs-stage">
+          <div class="l3d-hud-top mono">
+            <div class="l3d-badge"><span class="brand-dot" style="width:6px;height:6px;"></span> <span id="l3d-status">LIVE 3D RENDER • 4 LIDAR NODES + 6,500 VOLUMETRIC 3DGS SPLATS</span></div>
+            <div class="l3d-badge p" id="l3d-telemetry">OM-01 LOCK: ±1.8 MM • 120 HZ • GEOFENCE ACTIVE</div>
+          </div>
+          <div class="l3d-hud-bot">
+            <div class="dock">
+              <button type="button" class="dock-btn is-active" data-l3d="split">Split: LiDAR ↔ 3DGS</button>
+              <button type="button" class="dock-btn" data-l3d="fpv">3DGS FPV View</button>
+              <button type="button" class="dock-btn" data-l3d="chase">3DGS 3rd-Person</button>
+              <button type="button" class="dock-btn" data-l3d="lidar">LiDAR Geofence</button>
+              <button type="button" class="dock-btn" data-l3d="bullet">Bullet-Time 360°</button>
+            </div>
+            <div class="l3d-badge mono">FPV • 3RD-PERSON • DRAG 360°</div>
+          </div>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-panel">
+            <div class="tech-info">
+              <h3 class="display">Solid-State LiDAR + Automatic Geofencing</h3>
+              <ul class="tech-pts">
+                <li><span class="tech-dot"></span><div><b>Zero-GPS Millimeter Lock:</b> 4 overhead LiDAR nodes track every OM SPHERE at 120 Hz with live 3D laser lock beams.</div></li>
+                <li><span class="tech-dot"></span><div><b>Active Wall &amp; Glass Geofencing:</b> Proximity shields flash and soft-brake novice pilots automatically before glass contact.</div></li>
+                <li><span class="tech-dot"></span><div><b>Automated Match Referee:</b> Exact 3D coordinates trigger hoop goals, 0.01 s hex-gate splits, and live leaderboard telemetry.</div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tech-panel is-purple">
+            <div class="tech-info">
+              <h3 class="display">Live 3D Gaussian Splatting (3DGS)</h3>
+              <ul class="tech-pts">
+                <li><span class="tech-dot"></span><div><b>Live FPV &amp; 3rd-Person Views:</b> Pilots and spectators can switch instantly between <b>FPV (First-Person Drone View)</b> and <b>3rd-Person Chase View</b> rendered live via 3D Gaussian Splatting—zero extra onboard camera weight.</div></li>
+                <li><span class="tech-dot"></span><div><b>Bullet-Time 360° Replays:</b> Freeze any mid-air match and orbit freely around the volumetric splat cloud on the Jumbotron, VIP tablets, or VR headsets.</div></li>
+                <li><span class="tech-dot"></span><div><b>Real-Time Digital Twin:</b> Multi-angle court cameras fuse with LiDAR depth at 120 Hz for broadcast overlays and Unreal Engine 5.8 VR twins.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 // BEYOND THE ARENA: DEFENSE, URBAN & SUBTERRANEAN APPLICATIONS OF OM SPHERE -->
+    <section class="showcase-band" id="s-10" data-sec="10" style="padding:38px clamp(20px,4vw,56px);">
+      <div class="band-inner">
+        <div class="band-head" style="margin-bottom:18px;">
+          <div>
+            <div class="cap-index mono"><span class="cap-line"></span> 11 / BEYOND THE ARENA • DUAL-USE PLATFORM</div>
+            <h2 class="display" style="font-size:clamp(1.45rem,2.6vw,2.1rem);">Real-World OM SPHERE Applications</h2>
+          </div>
+          <p style="font-size:0.80rem; max-width:44ch;">Same collision-proof 8-motor 6DoF sphere—built for defense recon, urban patrol, mining, and industrial inspection.</p>
+        </div>
+
+        <div class="apps-grid">
+          <div class="game-card" data-lb="./assets/official/om_app_defense.jpg?v=20261214_om100" data-cap="Defense & Tactical Reconnaissance — Exact 8-Motor OM SPHERE performing silent night-ops perimeter surveillance with live tactical tablet telemetry.">
+            <img src="./assets/official/om_app_defense.jpg?v=20261214_om100" alt="OM Sphere Defense & Tactical Recon" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">DEFENSE &amp; PERIMETER RECON</span>
+              <h3 class="display">Tactical Night Operations</h3>
+              <p>Silent 6DoF omnidirectional surveillance streaming live thermal &amp; optical telemetry to tactical command tablets.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_app_urban.jpg?v=20261214_om100" data-cap="Urban Search, Security & Narrow-Alley Patrol — Collision-proof OM SPHERE flies safely through tight alleys, debris & indoor corridors.">
+            <img src="./assets/official/om_app_urban.jpg?v=20261214_om100" alt="OM Sphere Urban Security Patrol" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">URBAN SECURITY &amp; RESCUE</span>
+              <h3 class="display">Tight-Corridor &amp; Indoor Patrol</h3>
+              <p>Roll along floors or bounce safely off brick walls and stairwells without propeller strikes in dense urban zones.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_app_mining.jpg?v=20261214_om100" data-cap="Underground Mining, Tunnel & Confined-Space Inspection — GPS-denied subterranean 3D LiDAR mapping with OM SPHERE.">
+            <img src="./assets/official/om_app_mining.jpg?v=20261214_om100" alt="OM Sphere Underground Mining & Tunnel Inspection" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">GPS-DENIED INDUSTRIAL</span>
+              <h3 class="display">Mining &amp; Tunnel Inspection</h3>
+              <p>High-lumen LEDs &amp; onboard 3D LiDAR map subterranean shafts, sewers, boilers, and hazardous confined spaces.</p>
+            </div>
+          </div>
+
+          <div class="game-card" data-lb="./assets/official/om_app_industrial.jpg?v=20261215_v2" data-cap="Offshore Energy, Power-Plant & Steel Infrastructure Inspection — Collision-proof OM SPHERE performs close-range LiDAR & optical weld inspection inside turbines and gantries.">
+            <img src="./assets/official/om_app_industrial.jpg?v=20261215_v2" alt="OM Sphere Industrial Infrastructure Inspection" loading="lazy" />
+            <div class="game-body">
+              <span class="game-k mono">ENERGY &amp; INFRASTRUCTURE</span>
+              <h3 class="display">Offshore &amp; Power-Plant Inspection</h3>
+              <p>Fly safely inside high-bay turbine halls, offshore oil rigs, and steel bridge trusses for zero-downtime structural audits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 // GLOBAL PARTNERSHIP, FRANCHISE & JC AEROSPACE ECOSYSTEM -->
+    <section class="showcase-band" id="s-11" data-sec="11" style="padding:36px clamp(20px,4vw,56px); border-top:1px solid rgba(168,85,247,0.28);">
+      <div class="band-inner">
+        <div class="partner-hero">
+          <div>
+            <div class="cap-index mono" style="margin-bottom:6px;"><span class="cap-line"></span> 12 / GLOBAL PARTNERSHIP &amp; FRANCHISE</div>
+            <h2 class="display" style="font-size:clamp(1.45rem, 2.6vw, 2.15rem); line-height:1.08; color:#fff; margin-bottom:8px;">Bring JC ARENA to Your City</h2>
+            <p style="color:var(--muted); font-size:0.82rem; line-height:1.5;">Partner directly with <strong style="color:#fff;">JC Aerospace</strong> to launch a turnkey <strong style="color:var(--blue);">Urban Flagship (7,500–10,000 sq. ft.)</strong> or landmark <strong style="color:var(--purple);">Geodesic Dome Mega Flagship (400,000 sq. ft.)</strong> powered exclusively by our proprietary 8-motor OM SPHERE fleet.</p>
+
+            <div class="partner-kpis">
+              <div class="partner-kpi">
+                <strong class="display">12-MONTH ROI</strong>
+                <span>High-margin ticket, STEM academy, F&amp;B &amp; corporate event revenue</span>
+              </div>
+              <div class="partner-kpi p">
+                <strong class="display">TURNKEY BUILD</strong>
+                <span>Full architectural layout, AI safety nets, LiDAR &amp; 3DGS broadcast rig</span>
+              </div>
+              <div class="partner-kpi p">
+                <strong class="display">FLEET SUPPLY</strong>
+                <span>Direct OM SPHERE 8M hardware supply, spares &amp; rapid-charge bays</span>
+              </div>
+              <div class="partner-kpi">
+                <strong class="display">OPS &amp; LAUNCH</strong>
+                <span>Staff flight certification, tournament software &amp; launch marketing</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <a href="https://jcaerospace.in/" target="_blank" rel="noopener" class="nav-cta" style="height:34px; padding:0 14px; font-size:0.72rem; border-color:var(--blue); box-shadow:0 0 20px rgba(0,200,255,0.25);">
+                <svg class="btn-ico" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+                Visit JC Aerospace (jcaerospace.in)
+              </a>
+              <a href="https://jcaerospace.in/jc-arena/" target="_blank" rel="noopener" class="nav-cta" style="height:34px; padding:0 14px; font-size:0.72rem; border-color:rgba(168,85,247,0.55);">
+                Official JC Arena Portal ↗
+              </a>
+            </div>
+          </div>
+
+          <form class="partner-form-box" id="partner-form">
+            <div class="mono" style="font-size:0.64rem; letter-spacing:0.11em; color:var(--blue);">FRANCHISE &amp; INVESTOR INQUIRY</div>
+            <h3 class="display" style="font-size:1.05rem; color:#fff; margin-bottom:2px;">Request Partnership Deck</h3>
+            <input type="text" placeholder="Full Name / Organization" required />
+            <input type="email" placeholder="Work Email" required />
+            <input type="text" placeholder="Target City &amp; Country" required />
+            <select>
+              <option value="Urban Flagship (10,000 sq. ft.)">Urban Flagship Arena (7,500–10,000 sq. ft.)</option>
+              <option value="Mega Flagship (400,000 sq. ft. Dome)">Mega Flagship Geodesic Dome (400,000 sq. ft.)</option>
+              <option value="Industrial / Defense OM SPHERE Fleet">Industrial / Defense OM SPHERE Fleet</option>
+              <option value="Corporate Tournament / STEM Partnership">Corporate Tournament &amp; STEM Partnership</option>
+            </select>
+            <button type="submit" class="partner-submit display">
+              <svg class="btn-ico" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              SUBMIT PARTNERSHIP INQUIRY
+            </button>
+            <div id="partner-status" class="mono" style="font-size:0.70rem; color:var(--blue); min-height:14px;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="footer-contact">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="./assets/brand/jc-emblem.png" alt="JC Emblem" style="height:26px;" />
+        <img src="./assets/brand/jc-arena-logo.svg?v=20261208_logo1" alt="JC ARENA" style="height:18px;" />
+      </div>
+      <form class="inline-form" id="booking-form">
+        <input type="text" placeholder="Name" required style="width:140px;" />
+        <input type="email" placeholder="Email" required style="width:185px;" />
+        <input type="text" placeholder="Book event / Franchise..." style="width:205px;" />
+        <button type="submit" class="nav-cta" style="cursor:pointer; border-color:rgba(0,200,255,0.5);">Send Inquiry</button>
+        <span id="book-status" class="mono" style="color:var(--blue); font-size:0.70rem;"></span>
+      </form>
+      <div class="mono" style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+        <a href="mailto:jcarenadrones@gmail.com">jcarenadrones@gmail.com</a>
+        <span>·</span>
+        <a href="tel:+918660734236">+91 8660734236</a>
+        <span>·</span>
+        <button type="button" id="open-ue5-modal" title="JC Aerospace Bengaluru Team Portal" style="background:none; border:none; padding:0; font:inherit; color:var(--blue); cursor:pointer;">Bengaluru</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INTERACTIVE MODAL 1: UNREAL ENGINE 5.8 LIVE ENGINE & VR PORTAL -->
+  <div class="modal-backdrop" id="ue5-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+      <div class="cap-index mono"><span class="cap-line"></span> JC AEROSPACE BENGALURU • INTERNAL TEAM ACCESS</div>
+      <h3 class="display" style="font-size:1.55rem; color:#fff; margin-bottom:6px;">Hoop Portal &amp; 6DoF UE 5.8 Internal Hub</h3>
+      <p style="font-size:0.82rem; color:var(--muted);">Internal company access for the <strong>JC Aerospace Bengaluru</strong> engineering &amp; arena ops team. Keeps the public website ultra-lightweight while running full 120 Hz ArduPilot 6DoF physics &amp; Unreal Engine 5.8 locally.</p>
+      <div class="ue-grid">
+        <div class="ue-tile">
+          <span class="k mono">PLAYABLE MAP • ALT+P</span>
+          <h4>L_JCArena_MegaPortal</h4>
+          <p>Fly <strong>BP_OMSphere_PlayerPawn</strong> across 5v5 Football, Hex-Gate Racing &amp; IR Laser Tag.</p>
+        </div>
+        <div class="ue-tile" style="border-color:rgba(168,85,247,0.3);">
+          <span class="k mono" style="color:var(--purple);">OPENXR VR • QUEST 3</span>
+          <h4>BP_OMSphere_VR_Pawn</h4>
+          <p>Switch GameMode to <strong>GM_JCArena_VR</strong> for 180° Horizon-Locked HMD + motion hands.</p>
+        </div>
+        <div class="ue-tile">
+          <span class="k mono">120 HZ PHYSICS BRIDGE</span>
+          <h4>ArduPilot Cond=1.000</h4>
+          <p>Streams exact 8-motor Brescianini-D'Andrea 6DoF physics via UDP 9002 → 9005.</p>
+        </div>
+      </div>
+      <div class="cmd-box mono">
+        <span id="ue-cmd-txt">python ue5_kit/ardupilot_6dof_udp_bridge.py --demo</span>
+        <button type="button" class="dock-btn is-active" id="copy-ue-cmd" style="height:26px; font-size:0.68rem;">Copy Command</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a href="#s-8" class="nav-cta" data-close-modal style="border-color:rgba(0,200,255,0.5);">Explore All Games</a>
+        <a href="#s-9" class="nav-cta" data-close-modal style="border-color:rgba(168,85,247,0.5);">LiDAR &amp; 3DGS Tech</a>
+        <button type="button" class="nav-cta" id="ue-open-vid" style="cursor:pointer;">▶ Watch Official Flight Video</button>
+      </div>
     </div>
-    
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Initialize Animate on Scroll library
-        AOS.init({ duration: 800, once: true, offset: 50 });
+  </div>
 
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        
-        // Hide mobile menu after a link is clicked
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+  <!-- INTERACTIVE MODAL 2: OFFICIAL JC ARENA ACTION VIDEO -->
+  <div class="modal-backdrop" id="video-modal">
+    <div class="modal-card" style="max-width:860px;">
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+      <div class="cap-index mono"><span class="cap-line"></span> OFFICIAL FLIGHT FOOTAGE</div>
+      <h3 class="display" style="font-size:1.35rem; color:#fff; margin-bottom:12px;">OM SPHERE in Action</h3>
+      <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+        <iframe id="yt-frame" src="" title="JC Arena OM Sphere Official Flight" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
-        // Lightbox functionality for the gallery
-        const lightbox = document.getElementById('image-lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const closeBtn = document.querySelector('.close-lightbox');
-        
-        document.querySelectorAll('.gallery-img').forEach(img => {
-            img.addEventListener('click', () => {
-                lightbox.style.display = 'block';
-                lightboxImg.src = img.src;
+  <!-- INTERACTIVE MODAL 3: AI GAME DESIGNER (FROM JCAEROSPACE.IN/JC-ARENA) -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal-card" style="max-width:640px;">
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+      <div class="cap-index mono"><span class="cap-line"></span> ✦ AI GAME DESIGNER • OM SPHERE</div>
+      <h3 class="display" style="font-size:1.45rem; color:#fff; margin-bottom:6px;">Design a Custom OM Sphere Arena Game</h3>
+      <div class="ai-form-row">
+        <select id="ai-zone">
+          <option value="Main Football Stadium">Main Football Stadium</option>
+          <option value="Neon Vacuum-Tube Circuit">Neon Vacuum-Tube Circuit</option>
+          <option value="IR Laser Bunker Maze">IR Laser Bunker Maze</option>
+        </select>
+        <select id="ai-players">
+          <option value="4v4 Squads">4v4 Squads</option>
+          <option value="6-Pilot Free-For-All">6-Pilot Free-For-All</option>
+          <option value="2v2 Tag-Team">2v2 Tag-Team</option>
+        </select>
+        <select id="ai-twist">
+          <option value="Zero-G Energy Orb">Zero-G Energy Orb</option>
+          <option value="Stealth Floor-Roll Ambush">Stealth Floor-Roll Ambush</option>
+          <option value="0.01 s Tube Hyper-Boost">0.01 s Tube Hyper-Boost</option>
+        </select>
+      </div>
+      <button type="button" class="nav-cta" id="gen-game-btn" style="cursor:pointer; border-color:rgba(0,200,255,0.6); margin-bottom:14px;">✦ Generate OM Sphere Mode</button>
+      <div class="ai-output" id="ai-output">Select an arena zone, squad size, and twist above to generate a custom OM SPHERE tournament ruleset.</div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. CONTINUOUS 3D PORTAL-HOOP WORLD-WARP ENGINE (6 PHOTOREALISTIC WORLDS!)
+    //    As you scroll, the live 3D OM SPHERE flies through each glowing neon
+    //    hoop — opening a circular portal iris straight into the next JC Arena
+    //    zone (Entrance -> Football -> Racing -> Drone Laser Tag -> VIP -> STEM)!
+    // =========================================================================
+    const PORTAL_WORLDS = [
+      { src: './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2',      label: '01 GRAND ENTRANCE',   ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.635, hy: 0.455 },
+      { src: './assets/panos/pano_02_football.jpg?v=20261208_omonly2',   label: '02 DRONE FOOTBALL',   ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.34,  hy: 0.39  },
+      { src: './assets/panos/pano_03_racing.jpg?v=20261208_omonly2',     label: '03 NEON TUBE RACING', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.66,  hy: 0.56  },
+      { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4', label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
+      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
+      { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', label: '06 CAFÉ, VR & STEM', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
+    ];
+
+    const ueCanvas = document.getElementById('ue5-canvas');
+    const ueCtx = ueCanvas.getContext('2d', { alpha: false });
+    const statusEl = document.getElementById('portal-status');
+    const studioVeil = document.getElementById('studio-veil');
+
+    const worldImgs = new Array(PORTAL_WORLDS.length);
+    let worldsLoaded = 0;
+
+    function resizePortalCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ueCanvas.width = Math.floor(window.innerWidth * dpr);
+      ueCanvas.height = Math.floor(window.innerHeight * dpr);
+    }
+    resizePortalCanvas();
+
+    function drawCoverScaled(img, zoom = 1.0, panX = 0, panY = 0) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const cw = ueCanvas.width, ch = ueCanvas.height;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(cw / iw, ch / ih) * zoom;
+      const dw = iw * scale, dh = ih * scale;
+      const dx = (cw - dw) * 0.5 + panX * cw;
+      const dy = (ch - dh) * 0.5 + panY * ch;
+      ueCtx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function renderPortalHoopFrame(zFloat, timeSec) {
+      const cw = ueCanvas.width, ch = ueCanvas.height;
+      const maxR = Math.hypot(cw, ch) * 0.72;
+      const clamped = Math.min(PORTAL_WORLDS.length - 1, Math.max(0, zFloat));
+      const idx = Math.min(PORTAL_WORLDS.length - 2, Math.floor(clamped));
+      const localU = clamped - idx; // 0..1 between world[idx] and world[idx+1]
+
+      const curImg = worldImgs[idx];
+      const nxtImg = worldImgs[idx + 1];
+      const curMeta = PORTAL_WORLDS[idx];
+      const nxtMeta = PORTAL_WORLDS[idx + 1];
+
+      // Subtle living breath + forward flight push-in on current world
+      const breathX = Math.sin(timeSec * 0.45) * 0.006;
+      const breathY = Math.cos(timeSec * 0.35) * 0.004;
+      ueCtx.fillStyle = '#050507';
+      ueCtx.fillRect(0, 0, cw, ch);
+
+      const curZoom = 1.03 + localU * 0.24;
+      drawCoverScaled(curImg, curZoom, breathX, breathY);
+
+      // Portal Hoop Warp: hidden cleanly at scroll 0 on Hero (no visible hoop on load!),
+      // then smoothly emerges and expands as you scroll into each next arena world!
+      const startU = (idx === 0) ? 0.04 : 0.08;
+      const rawP = Math.min(1, Math.max(0, (localU - startU) / (0.94 - startU)));
+      const smoothP = rawP * rawP * (3 - 2 * rawP);
+      const minHoopR = Math.min(cw, ch) * 0.14;
+      const hoopR = (idx === 0)
+        ? Math.pow(smoothP, 1.35) * maxR
+        : minHoopR + Math.pow(smoothP, 1.85) * (maxR - minHoopR);
+
+      const hx = cw * (curMeta.hx + (nxtMeta.hx - curMeta.hx) * smoothP);
+      const hy = ch * (curMeta.hy + (nxtMeta.hy - curMeta.hy) * smoothP);
+
+      // 1. Inside the glowing Portal Hoop -> live window into the NEXT photorealistic JC Arena world!
+      if (nxtImg && nxtImg.complete && nxtImg.naturalWidth && hoopR > 4) {
+        ueCtx.save();
+        ueCtx.beginPath();
+        ueCtx.arc(hx, hy, hoopR, 0, Math.PI * 2);
+        ueCtx.clip();
+        const nxtZoom = 1.18 - smoothP * 0.15;
+        drawCoverScaled(nxtImg, nxtZoom, -breathX * 0.6, -breathY * 0.6);
+        ueCtx.restore();
+      }
+
+      // 2. Sculpted Brushed-Steel Outer Ring + Glowing Electric-Blue / Neon-Purple Hoop Diffuser!
+      if (hoopR > 6 && hoopR < maxR * 0.98) {
+        const fadeIn = (idx === 0) ? Math.min(1, smoothP * 6.0) : 1.0;
+        const ringAlpha = Math.min(1, Math.max(0, 1 - Math.pow(smoothP, 5))) * fadeIn;
+        const lw = Math.max(4, Math.min(28, hoopR * 0.062));
+        ueCtx.save();
+        ueCtx.globalAlpha = ringAlpha;
+
+        // Dark brushed-steel outer hoop housing
+        ueCtx.beginPath();
+        ueCtx.arc(hx, hy, hoopR + lw * 0.45, 0, Math.PI * 2);
+        ueCtx.strokeStyle = '#10141f';
+        ueCtx.lineWidth = lw * 1.15;
+        ueCtx.stroke();
+
+        // Primary neon blue/purple luminous diffuser ring
+        ueCtx.beginPath();
+        ueCtx.arc(hx, hy, hoopR, 0, Math.PI * 2);
+        ueCtx.strokeStyle = curMeta.ringHex;
+        ueCtx.lineWidth = lw * 0.48;
+        ueCtx.shadowColor = curMeta.glow;
+        ueCtx.shadowBlur = Math.min(48, lw * 2.6);
+        ueCtx.stroke();
+
+        // Crisp inner specular rim
+        ueCtx.beginPath();
+        ueCtx.arc(hx, hy, hoopR - lw * 0.12, 0, Math.PI * 2);
+        ueCtx.strokeStyle = 'rgba(235, 248, 255, 0.85)';
+        ueCtx.lineWidth = Math.max(1.5, lw * 0.12);
+        ueCtx.shadowBlur = 0;
+        ueCtx.stroke();
+
+        // Subtle energy warp pulse right as the OM SPHERE passes through the hoop plane!
+        const passPulse = Math.exp(-Math.pow((smoothP - 0.52) / 0.18, 2));
+        if (passPulse > 0.04) {
+          const g = ueCtx.createRadialGradient(hx, hy, hoopR * 0.72, hx, hy, hoopR * 1.24);
+          g.addColorStop(0, 'rgba(0,0,0,0)');
+          g.addColorStop(0.55, curMeta.glow.replace('0.85', (passPulse * 0.32).toFixed(3)));
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ueCtx.fillStyle = g;
+          ueCtx.fillRect(0, 0, cw, ch);
+        }
+        ueCtx.restore();
+      }
+    }
+
+    PORTAL_WORLDS.forEach((w, i) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = w.src;
+      img.onload = () => {
+        worldImgs[i] = img;
+        worldsLoaded++;
+        if (statusEl) {
+          statusEl.textContent = worldsLoaded >= PORTAL_WORLDS.length
+            ? 'HOOP PORTAL WARP • 6 WORLDS LIVE'
+            : `HOOP PORTAL WARP • ${worldsLoaded}/${PORTAL_WORLDS.length}`;
+        }
+      };
+    });
+
+    // =========================================================================
+    // 2. REAL 3D OM SPHERE GLIDING SMOOTHLY ACROSS EVERY FULL-SCREEN SECTION
+    //    (Zero glare dark-studio PBR, exact coaxial local-Y rotors, Blue/Purple LEDs)
+    // =========================================================================
+    const omHost = document.getElementById('om-overlay');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.05, 25);
+    cam.position.set(0, 0.04, 1.38);
+    cam.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.88;
+    renderer.setClearColor(0x000000, 0);
+    omHost.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.62;
+
+    // Photoreal dark-studio key + strong Electric Blue neon rim & internal core bounce!
+    scene.add(new THREE.HemisphereLight(0xd8ecff, 0x090c18, 0.44));
+    const keyL = new THREE.DirectionalLight(0xffffff, 1.85); keyL.position.set(2.4, 3.2, 2.8); scene.add(keyL);
+    const blueRim = new THREE.DirectionalLight(0x00d4ff, 1.95); blueRim.position.set(-2.6, 1.4, -1.2); scene.add(blueRim);
+    const blueFill = new THREE.DirectionalLight(0x00b4ff, 0.95); blueFill.position.set(0.0, -2.0, 2.2); scene.add(blueFill);
+    const purpRim = new THREE.DirectionalLight(0xa855f7, 1.10); purpRim.position.set(2.6, -1.0, -1.6); scene.add(purpRim);
+
+    const omRoot = new THREE.Group();
+    scene.add(omRoot);
+    const omSpin = new THREE.Group();
+    omRoot.add(omSpin);
+
+    // Internal Electric-Blue Neon PointLight illuminating the ceramic ribs & carbon ducts from within!
+    const omCoreBlueLight = new THREE.PointLight(0x00d4ff, 2.6, 1.6, 1.5);
+    omCoreBlueLight.position.set(0, 0, 0);
+    omSpin.add(omCoreBlueLight);
+
+    // Subtle neon studio platter ring (fades in only on the final OM SPHERE 3D interactive section)
+    const studioRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.24, 0.248, 64),
+      new THREE.MeshBasicMaterial({ color: 0x00c8ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+    );
+    studioRing.rotation.x = -Math.PI / 2;
+    studioRing.position.set(0, -0.26, 0);
+    scene.add(studioRing);
+
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
+
+    let omProps = [], omLedMats = [], orbReady = false;
+    loader.load('./assets/om_sphere/om_sphere_web.glb?v=20261208_neon1', (gltf) => {
+      const orb = gltf.scene;
+      orb.scale.setScalar(1.85);
+      const box = new THREE.Box3().setFromObject(orb);
+      orb.position.sub(box.getCenter(new THREE.Vector3()));
+      omSpin.add(orb);
+
+      const seen = new Set();
+      orb.traverse((o) => {
+        if (!o.isMesh) return;
+        const nm = o.name || '';
+        if (o.material) {
+          const mn = o.material.name || '';
+          if (nm.startsWith('Duct_LED_') || nm === 'Status_Ring') {
+            o.material = new THREE.MeshStandardMaterial({
+              color: 0x38e8ff,
+              emissive: 0x00c8ff,
+              emissiveIntensity: 4.6,
+              roughness: 0.14,
+              metalness: 0.10,
             });
-        });
-        
-        if(closeBtn) {
-            closeBtn.onclick = () => lightbox.style.display = 'none';
-        }
-
-        if(lightbox) {
-            lightbox.onclick = (e) => {
-                if (e.target === lightbox) {
-                    lightbox.style.display = 'none';
-                }
-            };
-        }
-
-        // --- Generic Image Slideshow Logic ---
-        function initializeImageSlideshow(slideshowId) {
-            const container = document.getElementById(slideshowId);
-            if (!container) return;
-            
-            const slides = container.querySelectorAll('.slide');
-            if (slides.length <= 1) return;
-
-            let currentSlide = 0;
-            slides[0].classList.add('active');
-
-            setInterval(() => {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
-            }, 5000);
-        }
-
-        function plusImageSlides(n, slideshowId) {
-            const container = document.getElementById(slideshowId);
-            if (!container) return;
-            
-            const slides = container.querySelectorAll('.slide');
-            let slideIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
-            
-            slides[slideIndex].classList.remove('active');
-            slideIndex += n;
-            
-            if (slideIndex >= slides.length) { slideIndex = 0; }
-            if (slideIndex < 0) { slideIndex = slides.length - 1; }
-            
-            slides[slideIndex].classList.add('active');
-        }
-
-        // --- Franchise Tab Logic ---
-        const franchiseTabs = document.querySelectorAll('.franchise-tab');
-        const franchiseContents = document.querySelectorAll('.franchise-tab-content');
-
-        franchiseTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const target = tab.getAttribute('data-tab');
-
-                franchiseTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-
-                franchiseContents.forEach(content => {
-                    content.classList.toggle('active', content.id === target);
-                });
-            });
-        });
-
-        // --- Initializations ---
-        document.addEventListener('DOMContentLoaded', () => {
-            initializeImageSlideshow('mega-arena-slideshow');
-            initializeImageSlideshow('racing-slideshow');
-            initializeImageSlideshow('experience-slideshow');
-            
-            // Activate the first franchise tab by default
-            if (franchiseTabs.length > 0) {
-                franchiseTabs[0].classList.add('active');
-                franchiseContents[0].classList.add('active');
+            if (!seen.has(o.material)) {
+              seen.add(o.material);
+              omLedMats.push(o.material);
             }
+          } else if (mn.includes('Ceramic White') || nm.startsWith('Shell_Tile_') || nm.startsWith('Tile_Boss_')) {
+            o.material = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dfe9,
+              roughness: 0.24,
+              metalness: 0.06,
+              clearcoat: 0.72,
+              clearcoatRoughness: 0.14,
+              envMapIntensity: 0.85,
+            });
+          } else if (mn.includes('Graphite') || (nm.startsWith('Duct_') && !nm.startsWith('Duct_LED_'))) {
+            o.material = new THREE.MeshPhysicalMaterial({
+              color: 0x1b202d,
+              roughness: 0.24,
+              metalness: 0.54,
+              clearcoat: 0.35,
+              clearcoatRoughness: 0.22,
+              envMapIntensity: 0.90,
+            });
+          } else if (mn.includes('Carbon')) {
+            o.material = new THREE.MeshPhysicalMaterial({
+              color: 0x10131c,
+              roughness: 0.26,
+              metalness: 0.42,
+              clearcoat: 0.45,
+              envMapIntensity: 0.80,
+            });
+          } else if (mn.includes('Copper')) {
+            o.material = new THREE.MeshStandardMaterial({
+              color: 0xd97942,
+              metalness: 0.94,
+              roughness: 0.20,
+              envMapIntensity: 1.0,
+            });
+          } else {
+            o.material = o.material.clone();
+            o.material.envMapIntensity = 0.75;
+          }
+        }
+        if (nm.startsWith('Prop_3in_')) {
+          const idx = parseInt(nm.replace('Prop_3in_', ''), 10) || 0;
+          omProps.push({ obj: o, dir: idx % 2 === 0 ? 1 : -1 });
+        }
+      });
+      orbReady = true;
+    });
+
+    // Dynamic slalom OM SPHERE waypoints matching each varied Portal Hoop position!
+    const WAYPOINTS = [
+      { pos: new THREE.Vector3( 0.24,  0.05, 0.06), scale: 0.80, rot: new THREE.Vector3( 0.12, -0.42,  0.08), led: 0x00d4ff, rpm: 56 }, // 01 Entrance -> Framed over Blended First Hoop
+      { pos: new THREE.Vector3(-0.26,  0.12, 0.08), scale: 0.80, rot: new THREE.Vector3( 0.20,  0.48, -0.22), led: 0x00c8ff, rpm: 78 }, // 02 Football -> Upper-Left Hoop
+      { pos: new THREE.Vector3( 0.28, -0.08, 0.10), scale: 0.78, rot: new THREE.Vector3( 0.28, -0.44,  0.26), led: 0x00e0ff, rpm: 94 }, // 03 Racing -> Lower-Right Hoop
+      { pos: new THREE.Vector3(-0.24,  0.11, 0.08), scale: 0.78, rot: new THREE.Vector3( 0.14,  0.46, -0.18), led: 0x38bdf8, rpm: 74 }, // 04 Laser Tag -> Upper-Left Hoop
+      { pos: new THREE.Vector3( 0.28,  0.08, 0.00), scale: 0.68, rot: new THREE.Vector3( 0.10, -0.45,  0.08), led: 0x00d4ff, rpm: 52 }, // 05 VIP Lounge -> Keep Glass Overlook Clear
+      { pos: new THREE.Vector3( 0.42,  0.19,-0.08), scale: 0.48, rot: new THREE.Vector3( 0.10, -0.38,  0.06), led: 0x00c8ff, rpm: 54 }, // 06 Café, VR & STEM -> Compact Upper-Right so VR Park & STEM Lab are fully visible!
+      { pos: new THREE.Vector3( 0.00,  0.02, 0.18), scale: 1.06, rot: new THREE.Vector3( 0.14,  0.52,  0.00), led: 0x00d4ff, rpm: 60 }, // 07 Interactive Studio
+    ];
+
+    const sections = Array.from(document.querySelectorAll('[data-sec]'));
+    const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+    let scrollSecFloat = 0, smoothSec = 0, flyProgress = 0, smoothFly = 0;
+    let studioActive = false, userLedOverride = null, studioMode = 'hover', studioRpm = 58;
+    let drag = false, px = 0, py = 0, sYaw = 0.52, sPitch = 0.14, sVY = 0, sVP = 0;
+
+    function onScroll() {
+      const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const docPct = Math.min(1, Math.max(0, window.scrollY / docMax));
+      document.getElementById('scroll-line').style.width = `${(docPct * 100).toFixed(1)}%`;
+
+      // Map scroll from section 0..5 -> flyProgress 0..1 (scrubs UE 5.8 Lumen frames 0..149)
+      const sec5 = sections[5];
+      const flyEndY = Math.max(1, sec5.offsetTop + sec5.offsetHeight * 0.45);
+      flyProgress = Math.min(1, Math.max(0, window.scrollY / flyEndY));
+
+      // Continuous section index 0..6 for OM SPHERE gliding path
+      const sec6 = sections[6];
+      const totalSpan = Math.max(1, sec6.offsetTop);
+      scrollSecFloat = Math.min(6, Math.max(0, (window.scrollY / totalSpan) * 6));
+
+      // Determine active dot across all 10 sections (0..9)
+      let activeIdx = 0;
+      const midY = window.scrollY + window.innerHeight * 0.42;
+      sections.forEach((el, i) => { if (midY >= el.offsetTop) activeIdx = i; });
+      sections.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+      railDots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+
+      // Fade in dark-neon studio backdrop on #s-6, then cleanly fade out floating 3D sphere in #s-7..#s-9!
+      const enterStudio = Math.min(1, Math.max(0, (scrollSecFloat - 5.25) / 0.65));
+      studioVeil.style.opacity = enterStudio.toFixed(3);
+      const sec7 = sections[7];
+      const pastStudio = sec7 ? Math.min(1, Math.max(0, (window.scrollY + window.innerHeight * 0.55 - sec7.offsetTop) / (window.innerHeight * 0.45))) : 0;
+      omHost.style.opacity = (1 - pastStudio).toFixed(3);
+      studioActive = enterStudio > 0.65 && pastStudio < 0.35;
+      omHost.classList.toggle('is-interactive', studioActive);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    railDots.forEach((d) => d.addEventListener('click', () => {
+      sections[Number(d.dataset.goto)].scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // Lightbox + Interactive Modals (UE 5.8 Portal, Official Video, AI Game Designer, Franchise Tabs)
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+    document.querySelectorAll('[data-lb]').forEach((el) => {
+      el.addEventListener('click', () => { lbImg.src = el.dataset.lb; lbCap.textContent = el.dataset.cap || ''; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+
+    const ueModal = document.getElementById('ue5-modal');
+    const vidModal = document.getElementById('video-modal');
+    const aiModal = document.getElementById('ai-modal');
+    const ytFrame = document.getElementById('yt-frame');
+    function closeAllModals() {
+      [ueModal, vidModal, aiModal].forEach((m) => m.classList.remove('open'));
+      ytFrame.src = '';
+    }
+    document.getElementById('open-ue5-modal').addEventListener('click', () => ueModal.classList.add('open'));
+    function openOfficialVideo() {
+      closeAllModals();
+      ytFrame.src = 'https://www.youtube.com/embed/uR_hssDlCDs?autoplay=1';
+      vidModal.classList.add('open');
+    }
+    document.getElementById('open-video-modal').addEventListener('click', openOfficialVideo);
+    document.getElementById('ue-open-vid').addEventListener('click', openOfficialVideo);
+    document.getElementById('open-ai-designer').addEventListener('click', () => aiModal.classList.add('open'));
+    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeAllModals));
+    [ueModal, vidModal, aiModal].forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeAllModals(); }));
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { lb.classList.remove('open'); closeAllModals(); } });
+
+    document.getElementById('copy-ue-cmd').addEventListener('click', (e) => {
+      navigator.clipboard?.writeText(document.getElementById('ue-cmd-txt').textContent);
+      e.target.textContent = 'Copied ✓';
+      setTimeout(() => { e.target.textContent = 'Copy Command'; }, 1800);
+    });
+
+    // Venue Tier Tabs (400k Geodesic Dome Mega Flagship, Geodesic Dome Exterior, 10k Urban Flagship)
+    const tabMega = document.getElementById('tab-mega'), tabDome = document.getElementById('tab-dome'), tabFlag = document.getElementById('tab-flagship');
+    const tierHeroCard = document.getElementById('tier-hero-card');
+    const tierHeroImg = document.getElementById('tier-hero-img');
+    const tierHeroTag = document.getElementById('tier-hero-tag');
+    const tierMetrics = document.getElementById('tier-metrics');
+
+    function setActiveTierTab(active) {
+      [tabMega, tabDome, tabFlag].forEach((b) => b.classList.toggle('is-active', b === active));
+    }
+
+    tabMega.addEventListener('click', () => {
+      setActiveTierTab(tabMega);
+      document.getElementById('tier-title').textContent = 'Mega Flagship Complex';
+      document.getElementById('tier-desc').textContent = 'Monumental 400,000 sq. ft. Geodesic Glass Dome metro destination with a 2,500-seat 360° Championship Bowl, spiraling racing tubes, Drone-vs-Drone Laser Arena, VIP pods, AR/VR deck & STEM University.';
+      tierHeroImg.src = './assets/mega/mega_400k_photorealistic.jpg?v=20261208_real2';
+      tierHeroCard.dataset.lb = './assets/mega/mega_400k_photorealistic.jpg?v=20261208_real2';
+      tierHeroCard.dataset.cap = 'JC Arena 400,000 sq. ft. Geodesic Dome Mega Flagship Complex — 360° Championship Bowl, Spiraling Racing Tubes, Drone-vs-Drone Laser Arena, VIP Pods, AR/VR Deck & STEM University.';
+      tierHeroTag.textContent = '400,000 SQ. FT. • GEODESIC DOME MEGA FLAGSHIP';
+      tierMetrics.innerHTML =
+        '<span class="metric-chip"><b>3 Stories</b> • Geodesic Glass Dome</span>' +
+        '<span class="metric-chip p"><b>2,500-Seat</b> 360° Championship Bowl</span>' +
+        '<span class="metric-chip"><b>AR/VR Deck</b> + STEM Workshop &amp; Repair Bay</span>';
+    });
+    tabDome.addEventListener('click', () => {
+      setActiveTierTab(tabDome);
+      document.getElementById('tier-title').textContent = 'Geodesic Glass Dome Architecture';
+      document.getElementById('tier-desc').textContent = 'Signature glass-and-steel geodesic dome landmark featuring a sculpted wave grand entrance, multi-level glowing neon tracks visible from the plaza, and 360° acoustic spectator concourses.';
+      tierHeroImg.src = './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2';
+      tierHeroCard.dataset.lb = './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2';
+      tierHeroCard.dataset.cap = 'JC ARENA Iconic Geodesic Glass Dome Exterior — Twilight view showing the sculpted wave entrance and illuminated neon drone racing rings inside.';
+      tierHeroTag.textContent = 'SIGNATURE LANDMARK • GEODESIC GLASS DOME';
+      tierMetrics.innerHTML =
+        '<span class="metric-chip"><b>Geodesic</b> Glass &amp; Steel Span</span>' +
+        '<span class="metric-chip p"><b>Sculpted Wave</b> Grand Entrance Plaza</span>' +
+        '<span class="metric-chip"><b>360°</b> Illuminated Interior Rings</span>';
+    });
+    tabFlag.addEventListener('click', () => {
+      setActiveTierTab(tabFlag);
+      document.getElementById('tier-title').textContent = 'Urban Flagship Arena';
+      document.getElementById('tier-desc').textContent = 'Prime 7,500–10,000 sq. ft. single-level city & mall destination featuring main OM Sphere flight courts, raised VIP drone pods, AR/VR simulation zone, STEM classroom, Café, Charging/Repair bay & Pro Store.';
+      tierHeroImg.src = './assets/mega/flagship_10k_photorealistic.jpg?v=20261208_real2';
+      tierHeroCard.dataset.lb = './assets/mega/flagship_10k_photorealistic.jpg?v=20261208_real2';
+      tierHeroCard.dataset.cap = 'JC Arena 10,000 sq. ft. Urban Flagship Arena — Single-level prime metro hub with netted OM Sphere court, VIP drone pods, AR/VR zone, STEM workshop, Charging/Repair bay, Café & Pro Store.';
+      tierHeroTag.textContent = '7,500–10,000 SQ. FT. • URBAN FLAGSHIP ARENA';
+      tierMetrics.innerHTML =
+        '<span class="metric-chip"><b>12-Month</b> Target ROI</span>' +
+        '<span class="metric-chip p"><b>AI Safety Nets</b> &amp; Live Leaderboards</span>' +
+        '<span class="metric-chip"><b>Turnkey</b> Mall &amp; Urban Footprint</span>';
+    });
+
+    // Interactive AI Game Designer Generator
+    document.getElementById('gen-game-btn').addEventListener('click', () => {
+      const z = document.getElementById('ai-zone').value;
+      const p = document.getElementById('ai-players').value;
+      const tw = document.getElementById('ai-twist').value;
+      document.getElementById('ai-output').innerHTML =
+        `<strong style="color:var(--blue); display:block; margin-bottom:4px;">OM SPHERE: ${tw.toUpperCase()} ARENA</strong>` +
+        `<b>Format:</b> ${p} inside the ${z}.<br/>` +
+        `<b>Objective:</b> Use 6DoF omnidirectional thrust and ${tw.toLowerCase()} to outscore rivals in 3-minute neon heats while overhead LiDAR + Live 3DGS stream instant bullet-time Jumbotron replays.`;
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('book-status').textContent = 'Sent ✓ (jcarenadrones@gmail.com)';
+      e.target.reset();
+    });
+    const partnerForm = document.getElementById('partner-form');
+    if (partnerForm) {
+      partnerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('partner-status').textContent = 'Partnership request received ✓ — JC Aerospace team (jcarenadrones@gmail.com) will reach out within 24h.';
+        e.target.reset();
+      });
+    }
+
+    // =========================================================================
+    // 3. LIVE REAL-TIME 3D WEBGL LIDAR + 3D GAUSSIAN SPLATTING (3DGS) ENGINE!
+    // =========================================================================
+    const l3dEl = document.getElementById('lidar-3dgs-stage');
+    const lScene = new THREE.Scene();
+    lScene.background = new THREE.Color(0x04050a);
+    lScene.fog = new THREE.FogExp2(0x04050a, 0.022);
+
+    const lCam = new THREE.PerspectiveCamera(44, l3dEl.clientWidth / l3dEl.clientHeight, 0.1, 120);
+    const lRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    lRenderer.setSize(l3dEl.clientWidth, l3dEl.clientHeight);
+    lRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    l3dEl.appendChild(lRenderer.domElement);
+
+    lScene.add(new THREE.HemisphereLight(0xcce4ff, 0x0b0c16, 0.55));
+    const lKey = new THREE.DirectionalLight(0xffffff, 1.4); lKey.position.set(8, 16, 10); lScene.add(lKey);
+    const lBlueL = new THREE.PointLight(0x00c8ff, 18, 28); lBlueL.position.set(-7, 6, 0); lScene.add(lBlueL);
+    const lPurpL = new THREE.PointLight(0xa855f7, 18, 28); lPurpL.position.set( 7, 6, 0); lScene.add(lPurpL);
+
+    // Real 3D Stadium Court Floor, Wireframe Perimeter, Goal Hoops & Geofence Walls
+    const courtFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(20, 12),
+      new THREE.MeshStandardMaterial({ color: 0x090b12, roughness: 0.25, metalness: 0.4 })
+    );
+    courtFloor.rotation.x = -Math.PI / 2;
+    lScene.add(courtFloor);
+    const grid = new THREE.GridHelper(20, 20, 0x00c8ff, 0x161b30);
+    grid.scale.set(1, 1, 0.6); grid.position.y = 0.02;
+    lScene.add(grid);
+
+    // Suspended Electric Blue & Neon Purple Goal Hoops
+    const hoopGeo = new THREE.TorusGeometry(1.45, 0.08, 16, 48);
+    const hoopBlue = new THREE.Mesh(hoopGeo, new THREE.MeshBasicMaterial({ color: 0x00c8ff }));
+    hoopBlue.position.set(-7.6, 3.0, 0); hoopBlue.rotation.y = Math.PI / 2; lScene.add(hoopBlue);
+    const hoopPurp = new THREE.Mesh(hoopGeo, new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
+    hoopPurp.position.set( 7.6, 3.0, 0); hoopPurp.rotation.y = Math.PI / 2; lScene.add(hoopPurp);
+
+    // Glowing Energy Orb at center
+    const energyBall = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0x38f2ff })
+    );
+    energyBall.position.set(0, 2.8, 0);
+    lScene.add(energyBall);
+
+    // Perimeter Glass Geofence Safety Wall (flashes neon blue when an OM SPHERE approaches!)
+    const geofenceMat = new THREE.MeshBasicMaterial({ color: 0x00c8ff, wireframe: true, transparent: true, opacity: 0.14 });
+    const geofenceBox = new THREE.Mesh(new THREE.BoxGeometry(20, 6.8, 12, 16, 5, 10), geofenceMat);
+    geofenceBox.position.y = 3.4;
+    lScene.add(geofenceBox);
+
+    // 4 Ceiling-Mounted Solid-State LiDAR Scanner Nodes + Live 3D Laser Lock Beams!
+    const lidarNodes = [
+      new THREE.Vector3(-6.5, 6.8, -4.2),
+      new THREE.Vector3( 6.5, 6.8, -4.2),
+      new THREE.Vector3(-6.5, 6.8,  4.2),
+      new THREE.Vector3( 6.5, 6.8,  4.2),
+    ];
+    const lidarGroup = new THREE.Group();
+    lScene.add(lidarGroup);
+    const lidarBeamLines = [];
+    lidarNodes.forEach((pos) => {
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.28, 16), new THREE.MeshBasicMaterial({ color: 0x00c8ff }));
+      pod.position.copy(pos);
+      lidarGroup.add(pod);
+      // 3D Laser lock line from each LiDAR scanner to its assigned flying OM SPHERE
+      const bGeo = new THREE.BufferGeometry().setFromPoints([pos.clone(), new THREE.Vector3(0, 2.5, 0)]);
+      const bLine = new THREE.Line(bGeo, new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.78 }));
+      lidarGroup.add(bLine);
+      lidarBeamLines.push({ origin: pos, line: bLine });
+    });
+
+    // Sweeping 3D LiDAR Floor Scan Ring
+    const scanRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.1, 0.24, 64),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+    );
+    scanRing.rotation.x = -Math.PI / 2; scanRing.position.y = 0.05;
+    lidarGroup.add(scanRing);
+
+    // 4 Live Flying 3D OM SPHERE Drones + 3D LiDAR Bounding Lock Reticles!
+    const arenaDrones = [];
+    const droneTraj = [
+      { cx: -3.2, cz: -1.4, rx: 3.4, rz: 2.2, cy: 2.8, spd: 1.15, ph: 0.0, col: 0x00c8ff },
+      { cx:  3.0, cz:  1.2, rx: 3.2, rz: 2.4, cy: 3.2, spd: 1.05, ph: 1.8, col: 0xa855f7 },
+      { cx: -1.8, cz:  2.8, rx: 4.0, rz: 1.9, cy: 2.1, spd: 0.95, ph: 3.4, col: 0x00c8ff },
+      { cx:  2.4, cz: -2.6, rx: 3.6, rz: 2.1, cy: 3.5, spd: 1.22, ph: 4.9, col: 0xa855f7 },
+    ];
+    droneTraj.forEach((tr) => {
+      const grp = new THREE.Group();
+      // Sleek placeholder sphere cage until real OM SPHERE GLB clones attach!
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.46, 1),
+        new THREE.MeshStandardMaterial({ color: 0xd0d6e2, wireframe: true, emissive: tr.col, emissiveIntensity: 0.65 })
+      );
+      grp.add(core);
+      const inner = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0x1a1f2c, roughness: 0.3, metalness: 0.7 })
+      );
+      grp.add(inner);
+      // 3D LiDAR lock bounding box around every moving OM SPHERE
+      const lockBox = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(1.18, 1.18, 1.18)),
+        new THREE.LineBasicMaterial({ color: tr.col, transparent: true, opacity: 0.85 })
+      );
+      grp.add(lockBox);
+      lScene.add(grp);
+      arenaDrones.push({ grp, core, inner, lockBox, tr, realLoaded: false });
+    });
+
+    // Attach real CAD OM SPHERE GLB onto all 4 live flying drones inside the LiDAR + 3DGS render!
+    loader.load('./assets/om_sphere/om_sphere_web.glb?v=20261208_l3d1', (gltf) => {
+      arenaDrones.forEach((d) => {
+        const clone = gltf.scene.clone(true);
+        clone.scale.setScalar(4.4);
+        const box = new THREE.Box3().setFromObject(clone);
+        clone.position.sub(box.getCenter(new THREE.Vector3()));
+        clone.traverse((o) => {
+          if (o.isMesh && o.material) {
+            o.material = o.material.clone();
+            if (o.name.startsWith('Duct_LED_') || o.name === 'Status_Ring') {
+              o.material.color.setHex(d.tr.col);
+              o.material.emissive.setHex(d.tr.col);
+              o.material.emissiveIntensity = 3.0;
+            }
+          }
         });
+        d.grp.remove(d.core); d.grp.remove(d.inner);
+        d.grp.add(clone);
+        d.realLoaded = true;
+      });
+    });
 
-        // Contact Form Handler
-        const contactForm = document.getElementById('contact-form');
-        const formStatus = document.getElementById('form-status');
+    // 6,500+ REAL GPU-SHADED 3D VOLUMETRIC GAUSSIAN SPLATS (Custom GLSL Gaussian Kernel + Live Split Plane!)
+    const SPLAT_N = 6500;
+    const spPos = new Float32Array(SPLAT_N * 3);
+    const spCol = new Float32Array(SPLAT_N * 3);
+    const spSize = new Float32Array(SPLAT_N);
+    const cBlue = new THREE.Color(0x00c8ff), cPurp = new THREE.Color(0xa855f7), cCyan = new THREE.Color(0x67e8f9), cDark = new THREE.Color(0x1e293b);
 
-        if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const { name, email, message } = e.target.elements;
+    for (let i = 0; i < SPLAT_N; i++) {
+      let x = 0, y = 0, z = 0, col = cBlue, sz = 16;
+      if (i < 3200) {
+        // Reflective court floor + court lines Gaussian splat cloud
+        x = (Math.random() - 0.5) * 19.6;
+        z = (Math.random() - 0.5) * 11.6;
+        y = 0.04 + Math.random() * 0.14;
+        const onEdge = Math.abs(x) > 9.1 || Math.abs(z) > 5.3 || Math.abs(x) < 0.25 || Math.abs(Math.hypot(x, z) - 2.6) < 0.25;
+        col = onEdge ? (x < 0 ? cBlue : cPurp) : cDark;
+        sz = onEdge ? 26 + Math.random() * 18 : 20 + Math.random() * 14;
+      } else if (i < 4400) {
+        // Left Blue Goal Hoop + Right Purple Goal Hoop volumetric splats
+        const isLeft = i < 3800;
+        const a = Math.random() * Math.PI * 2;
+        const r = 1.45 + (Math.random() - 0.5) * 0.24;
+        x = (isLeft ? -7.6 : 7.6) + (Math.random() - 0.5) * 0.22;
+        y = 3.0 + Math.sin(a) * r;
+        z = Math.cos(a) * r;
+        col = isLeft ? cBlue : cPurp;
+        sz = 24 + Math.random() * 18;
+      } else if (i < 5300) {
+        // Stadium architectural walls & overhead neon rib splats
+        const side = i % 2 === 0 ? -1 : 1;
+        x = (Math.random() - 0.5) * 19.6;
+        y = 0.4 + Math.random() * 6.4;
+        z = side * (5.9 + (Math.random() - 0.5) * 0.25);
+        col = (Math.floor(x / 2.5) % 2 === 0) ? cBlue : cPurp;
+        sz = 18 + Math.random() * 14;
+      } else {
+        // Dynamic volumetric Gaussian splat cluster around the flying OM SPHEREs + center energy ball!
+        const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+        const r = 0.35 + Math.random() * 0.65;
+        x = Math.sin(b) * Math.cos(a) * r;
+        y = 2.8 + Math.cos(b) * r;
+        z = Math.sin(b) * Math.sin(a) * r;
+        col = i % 2 === 0 ? cCyan : cPurp;
+        sz = 22 + Math.random() * 16;
+      }
+      spPos[i*3] = x; spPos[i*3+1] = y; spPos[i*3+2] = z;
+      spCol[i*3] = col.r; spCol[i*3+1] = col.g; spCol[i*3+2] = col.b;
+      spSize[i] = sz;
+    }
 
-                if (name.value && email.value && message.value) {
-                    formStatus.textContent = 'Thank you! Your message has been sent.';
-                    formStatus.className = 'mt-4 text-center text-green-400';
-                    contactForm.reset();
-                } else {
-                    formStatus.textContent = 'Please fill out all fields.';
-                    formStatus.className = 'mt-4 text-center text-red-400';
-                }
+    const splatGeo = new THREE.BufferGeometry();
+    splatGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+    splatGeo.setAttribute('aColor', new THREE.BufferAttribute(spCol, 3));
+    splatGeo.setAttribute('aSize', new THREE.BufferAttribute(spSize, 1));
 
-                setTimeout(() => {
-                    formStatus.textContent = '';
-                }, 5000);
-            });
+    const splatUniforms = {
+      uSplitX: { value: 0.0 },
+      uMode:   { value: 0 }, // 0=split, 1=lidar-only(dim splats), 2=bullet-time full 3DGS
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+    };
+    const splatMat = new THREE.ShaderMaterial({
+      uniforms: splatUniforms,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        varying vec3 vColor;
+        varying float vMask;
+        uniform float uSplitX;
+        uniform int uMode;
+        uniform float uPixelRatio;
+        void main() {
+          vColor = aColor;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float s = aSize * uPixelRatio * (10.0 / max(2.0, -mv.z));
+          gl_PointSize = clamp(s, 2.0, 42.0);
+          if (uMode == 1) vMask = 0.14;
+          else if (uMode == 2) vMask = 0.95;
+          else vMask = smoothstep(uSplitX - 0.8, uSplitX + 0.8, position.x);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vMask;
+        void main() {
+          vec2 d = gl_PointCoord - vec2(0.5);
+          // True 2D Gaussian ellipsoid splat falloff: exp(-|d|^2 / 2*sigma^2)
+          float g = exp(-dot(d, d) * 14.0);
+          if (g < 0.03) discard;
+          gl_FragColor = vec4(vColor, g * 0.72 * vMask);
+        }
+      `
+    });
+    const splatCloud = new THREE.Points(splatGeo, splatMat);
+    lScene.add(splatCloud);
+
+    // Glowing vertical 3D Split-Plane divider showing LiDAR (Left) <-> Live 3DGS (Right)
+    const splitPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(12.2, 7.0),
+      new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+    );
+    splitPlane.rotation.y = Math.PI / 2; splitPlane.position.y = 3.5;
+    lScene.add(splitPlane);
+
+    // Interactive 360° Orbit Controls + Mode Switcher for Live 3D LiDAR + 3DGS Stage
+    let l3dMode = 'split', l3dYaw = 0.42, l3dPitch = 0.36, l3dDist = 17.5;
+    let l3dDrag = false, l3dPX = 0, l3dPY = 0, l3dSimTime = 0;
+
+    l3dEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.dock')) return;
+      l3dDrag = true; l3dPX = e.clientX; l3dPY = e.clientY; l3dEl.setPointerCapture(e.pointerId);
+    });
+    l3dEl.addEventListener('pointermove', (e) => {
+      if (!l3dDrag) return;
+      const dx = e.clientX - l3dPX, dy = e.clientY - l3dPY; l3dPX = e.clientX; l3dPY = e.clientY;
+      l3dYaw -= dx * 0.008;
+      l3dPitch = Math.max(0.10, Math.min(1.15, l3dPitch + dy * 0.006));
+    });
+    l3dEl.addEventListener('pointerup', () => { l3dDrag = false; });
+    l3dEl.addEventListener('pointercancel', () => { l3dDrag = false; });
+
+    document.querySelectorAll('[data-l3d]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-l3d]').forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        l3dMode = b.dataset.l3d;
+        splatUniforms.uMode.value = l3dMode === 'split' ? 0 : (l3dMode === 'lidar' ? 1 : 2);
+        splitPlane.visible = (l3dMode === 'split');
+        lidarGroup.visible = (l3dMode === 'split' || l3dMode === 'lidar');
+        document.getElementById('l3d-status').textContent =
+          l3dMode === 'split'  ? 'LIVE 3D RENDER • LEFT: LIDAR MESH ↔ RIGHT: 6,500 VOLUMETRIC 3DGS SPLATS' :
+          l3dMode === 'fpv'    ? 'LIVE 3DGS FPV VIEW • FIRST-PERSON PILOT CAMERA STREAMED FROM VOLUMETRIC SPLATS' :
+          l3dMode === 'chase'  ? 'LIVE 3DGS 3RD-PERSON CHASE • DYNAMIC SPECTATOR CAMERA TRACKING OM-01' :
+          l3dMode === 'lidar'  ? 'SOLID-STATE LIDAR • 4 OVERHEAD SCANNERS • 120 HZ WALL GEOFENCING' :
+                                 'LIVE 3DGS BULLET-TIME • MATCH FROZEN • 360° FREE-ROAM SPECTATOR CAMERA';
+      });
+    });
+
+    function sizeTechCanvases() {
+      const w = l3dEl.clientWidth, h = l3dEl.clientHeight;
+      if (w > 0 && h > 0) {
+        lCam.aspect = w / h; lCam.updateProjectionMatrix();
+        lRenderer.setSize(w, h);
+      }
+    }
+
+    const lTelEl = document.getElementById('l3d-telemetry');
+    function drawLidarAnd3DGS(t, dt) {
+      // Bullet-time mode freezes drone motion while orbiting 360° around the live 3DGS volumetric cloud!
+      if (l3dMode !== 'bullet') l3dSimTime += dt;
+      const st = l3dSimTime;
+
+      // Update 4 flying 3D OM SPHERE drones + live 3D LiDAR laser beams + dynamic splats!
+      let nearWall = false;
+      const posAttr = splatGeo.attributes.position.array;
+      arenaDrones.forEach((d, idx) => {
+        const x = d.tr.cx + Math.sin(st * d.tr.spd + d.tr.ph) * d.tr.rx;
+        const z = d.tr.cz + Math.cos(st * d.tr.spd * 0.85 + d.tr.ph) * d.tr.rz;
+        const y = d.tr.cy + Math.sin(st * 1.9 + d.tr.ph) * 0.72;
+        d.grp.position.set(x, y, z);
+        d.grp.rotation.y = st * 1.1 + idx;
+        d.lockBox.visible = (l3dMode !== 'bullet');
+        if (Math.abs(x) > 6.2 || Math.abs(z) > 4.2) nearWall = true;
+
+        // Point overhead LiDAR laser beam directly at each flying OM SPHERE!
+        const b = lidarBeamLines[idx];
+        const bp = b.line.geometry.attributes.position.array;
+        bp[3] = x; bp[4] = y; bp[5] = z;
+        b.line.geometry.attributes.position.needsUpdate = true;
+
+        // Move a dynamic cluster of 220 volumetric 3DGS splats right around each flying OM SPHERE!
+        const baseI = 5300 + idx * 240;
+        for (let k = 0; k < 240; k++) {
+          const si = baseI + k;
+          if (si >= SPLAT_N) break;
+          const ang = k * 2.399 + st * 0.8;
+          const r = 0.42 + (k % 9) * 0.07;
+          posAttr[si*3]   = x + Math.cos(ang) * r;
+          posAttr[si*3+1] = y + Math.sin(k * 1.3) * 0.55;
+          posAttr[si*3+2] = z + Math.sin(ang) * r;
+        }
+      });
+      splatGeo.attributes.position.needsUpdate = true;
+
+      // Energy ball gentle hover
+      energyBall.position.y = 2.8 + Math.sin(st * 2.2) * 0.25;
+
+      // Geofence safety shield flashes bright electric blue when any OM SPHERE nears wall!
+      geofenceMat.opacity = nearWall && l3dMode !== 'bullet' ? 0.34 + Math.sin(t * 14) * 0.12 : 0.10;
+
+      // Sweeping LiDAR scan pulse ring on court floor
+      const pulse = (t * 0.55) % 1.0;
+      scanRing.scale.setScalar(1.0 + pulse * 38.0);
+      scanRing.material.opacity = (1.0 - pulse) * 0.55;
+
+      // Live split plane sweep in Split mode
+      const sx = Math.sin(t * 0.48) * 6.8;
+      splatUniforms.uSplitX.value = sx;
+      splitPlane.position.x = sx;
+
+      // Live telemetry readout + Camera mode (FPV / 3rd-Person Chase / Orbit)
+      const d0 = arenaDrones[0].grp.position;
+      const d0Tr = arenaDrones[0].tr;
+      const vx0 = Math.cos(st * d0Tr.spd + d0Tr.ph) * d0Tr.rx * d0Tr.spd;
+      const vz0 = -Math.sin(st * d0Tr.spd * 0.85 + d0Tr.ph) * d0Tr.rz * d0Tr.spd * 0.85;
+      const vLen = Math.hypot(vx0, vz0) || 1;
+      const fx0 = vx0 / vLen, fz0 = vz0 / vLen;
+
+      if (l3dMode === 'fpv') {
+        arenaDrones[0].grp.visible = false;
+        lCam.position.set(d0.x + fx0 * 0.45, d0.y + 0.08, d0.z + fz0 * 0.45);
+        lCam.lookAt(d0.x + fx0 * 7.0, d0.y - 0.15, d0.z + fz0 * 7.0);
+        lTelEl.textContent = `3DGS FPV PILOT CAM • OM-01 (${d0.x.toFixed(1)}m, ${d0.y.toFixed(1)}m, ${d0.z.toFixed(1)}m) • ZERO-LATENCY SPLAT FEED`;
+      } else if (l3dMode === 'chase') {
+        arenaDrones[0].grp.visible = true;
+        lCam.position.set(d0.x - fx0 * 3.8, d0.y + 1.35, d0.z - fz0 * 3.8);
+        lCam.lookAt(d0.x + fx0 * 2.2, d0.y, d0.z + fz0 * 2.2);
+        lTelEl.textContent = `3DGS 3RD-PERSON CHASE • LOCKED ON OM-01 • 6,500 VOLUMETRIC SPLATS`;
+      } else {
+        arenaDrones[0].grp.visible = true;
+        lTelEl.textContent = l3dMode === 'bullet'
+          ? `3DGS REPLAY FROZEN • ORBIT ${Math.round(((l3dYaw * 57.3) % 360 + 360) % 360)}° • 6,500 VOLUMETRIC SPLATS`
+          : `OM-01 LIDAR LOCK: X=${d0.x.toFixed(2)}m Y=${d0.y.toFixed(2)}m Z=${d0.z.toFixed(2)}m • ${nearWall ? 'SOFT GEOFENCE BRAKE' : '120 HZ CLEAR'}`;
+
+        // Orbit camera smoothly (faster cinematic orbit in Bullet-Time 360°!)
+        if (!l3dDrag) l3dYaw += dt * (l3dMode === 'bullet' ? 0.62 : 0.18);
+        lCam.position.set(
+          Math.sin(l3dYaw) * Math.cos(l3dPitch) * l3dDist,
+          Math.sin(l3dPitch) * l3dDist + 1.4,
+          Math.cos(l3dYaw) * Math.cos(l3dPitch) * l3dDist
+        );
+        lCam.lookAt(0, 2.4, 0);
+      }
+      lRenderer.render(lScene, lCam);
+    }
+
+    // Interactive 360° Orbit on final OM SPHERE Studio stage
+    omHost.addEventListener('pointerdown', (e) => {
+      if (!studioActive) return;
+      drag = true; px = e.clientX; py = e.clientY; omHost.setPointerCapture(e.pointerId);
+    });
+    omHost.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      sVY = dx * 0.011; sVP = dy * 0.008;
+      sYaw += sVY; sPitch = Math.max(-1.35, Math.min(1.35, sPitch + sVP));
+    });
+    omHost.addEventListener('pointerup', () => { drag = false; });
+    omHost.addEventListener('pointercancel', () => { drag = false; });
+
+    function setMode(m) {
+      studioMode = m;
+      ['m-hover','m-flip','m-floor'].forEach(id => document.getElementById(id).classList.remove('is-active'));
+      document.getElementById(`m-${m}`).classList.add('is-active');
+    }
+    document.getElementById('m-hover').onclick = () => setMode('hover');
+    document.getElementById('m-flip').onclick  = () => setMode('flip');
+    document.getElementById('m-floor').onclick = () => setMode('floor');
+
+    const LED_MAP = { blue: 0x00c8ff, purple: 0xa855f7, cyan: 0x38f2ff };
+    document.querySelectorAll('[data-led]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-led]').forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        userLedOverride = LED_MAP[b.dataset.led];
+        studioRing.material.color.setHex(userLedOverride);
+      });
+    });
+    document.getElementById('rpm-slider').addEventListener('input', (e) => {
+      studioRpm = Number(e.target.value);
+      document.getElementById('rpm-val').textContent = `${studioRpm}%`;
+    });
+
+    // =========================================================================
+    // MAIN 60 FPS RENDER LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const cA = new THREE.Color(), cB = new THREE.Color();
+    const curPos = WAYPOINTS[0].pos.clone();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      // 1. Render Continuous 3D Portal-Hoop World-Warp Backdrop (Entrance -> Football -> Racing -> Laser Tag -> VIP -> STEM)
+      smoothSec += (scrollSecFloat - smoothSec) * 0.11;
+      renderPortalHoopFrame(smoothSec, t);
+
+      // 2. Glide Real 3D OM SPHERE straight through each glowing Portal Hoop!
+      const i0 = Math.min(WAYPOINTS.length - 1, Math.floor(smoothSec));
+      const i1 = Math.min(WAYPOINTS.length - 1, i0 + 1);
+      const u = smoothSec - i0;
+      const easeU = u * u * (3 - 2 * u);
+      const w0 = WAYPOINTS[i0], w1 = WAYPOINTS[i1];
+
+      if (orbReady) {
+        const isMobile = window.innerWidth < 768;
+        const xScale = isMobile ? 0.35 : 1.0;
+        // Subtle forward rush pulse as the OM SPHERE shoots through each hoop at u ~ 0.5!
+        const hoopBoost = smoothSec < 5.05 ? Math.sin(u * Math.PI) : 0;
+        const tx = THREE.MathUtils.lerp(w0.pos.x, w1.pos.x, easeU) * xScale + (studioActive ? 0 : Math.sin(t * 1.35) * 0.025);
+        const tyBase = THREE.MathUtils.lerp(w0.pos.y, w1.pos.y, easeU);
+        const tz = THREE.MathUtils.lerp(w0.pos.z, w1.pos.z, easeU) + hoopBoost * 0.18;
+        const sc = THREE.MathUtils.lerp(w0.scale, w1.scale, easeU) * (isMobile ? 0.82 : 1.0);
+
+        let ty = tyBase + Math.sin(t * 2.1) * 0.018;
+        if (studioActive && studioMode === 'floor') ty = -0.055;
+        curPos.lerp(new THREE.Vector3(tx, ty, tz), 0.14);
+        omRoot.position.copy(curPos);
+        omRoot.scale.setScalar(sc);
+
+        if (studioActive) {
+          if (!drag) { sVY *= 0.94; sVP *= 0.92; sYaw += sVY + dt * 0.28; sPitch += sVP; }
+          omSpin.rotation.y = sYaw;
+          omSpin.rotation.x = sPitch;
+          if (studioMode === 'flip') omRoot.rotation.z += dt * 2.2;
+          else if (studioMode === 'floor') { omRoot.rotation.z *= 0.9; omRoot.rotation.x += dt * 2.1; }
+          else { omRoot.rotation.z *= 0.9; omRoot.rotation.x *= 0.9; }
+        } else {
+          omRoot.rotation.x *= 0.9;
+          omRoot.rotation.z *= 0.9;
+          omSpin.rotation.set(
+            THREE.MathUtils.lerp(w0.rot.x, w1.rot.x, easeU) + Math.sin(t * 1.2) * 0.05,
+            THREE.MathUtils.lerp(w0.rot.y, w1.rot.y, easeU) + Math.sin(t * 0.65) * 0.24,
+            THREE.MathUtils.lerp(w0.rot.z, w1.rot.z, easeU) + Math.cos(t * 1.35) * 0.07
+          );
         }
 
-        // --- Gemini AI Game Designer Logic ---
-        const aiModal = document.getElementById('ai-modal');
-        const aiModalContent = document.getElementById('ai-modal-content');
-        const openAiModalBtn = document.getElementById('open-ai-modal');
-        const closeAiModalBtn = document.getElementById('close-ai-modal');
-        const generateBtn = document.getElementById('generate-ai-game');
-        const aiPromptInput = document.getElementById('ai-prompt');
-        const aiResultContainer = document.getElementById('ai-result');
-        const aiLoader = document.getElementById('ai-loader');
+        // Exact coaxial local-Y 8-rotor spin!
+        const rpmVal = studioActive ? studioRpm : THREE.MathUtils.lerp(w0.rpm, w1.rpm, easeU);
+        const radPerSec = (rpmVal / 100) * 58;
+        if (radPerSec > 0.01) omProps.forEach((p) => p.obj.rotateY(dt * radPerSec * p.dir));
 
-        const showModal = () => {
-            aiModal.classList.remove('hidden');
-            setTimeout(() => {
-                aiModal.classList.remove('opacity-0');
-                aiModalContent.classList.remove('scale-95');
-            }, 10);
-        };
-
-        const hideModal = () => {
-            aiModal.classList.add('opacity-0');
-            aiModalContent.classList.add('scale-95');
-            setTimeout(() => {
-                aiModal.classList.add('hidden');
-            }, 300);
-        };
-
-        if(openAiModalBtn) openAiModalBtn.addEventListener('click', showModal);
-        if(closeAiModalBtn) closeAiModalBtn.addEventListener('click', hideModal);
-        if(aiModal) {
-            aiModal.addEventListener('click', (e) => {
-                if (e.target === aiModal) {
-                    hideModal();
-                }
-            });
+        // Smooth electric blue <-> neon purple LED shift!
+        if (studioActive && userLedOverride !== null) {
+          cA.setHex(userLedOverride);
+        } else {
+          cA.setHex(w0.led).lerp(cB.setHex(w1.led), easeU);
         }
+        omLedMats.forEach((m) => { m.color.copy(cA); m.emissive.copy(cA); });
+        omCoreBlueLight.color.copy(cA);
+        studioRing.material.opacity = Math.min(0.65, Math.max(0, (smoothSec - 5.3) * 0.95));
+      }
 
-        if(generateBtn) {
-            generateBtn.addEventListener('click', async () => {
-                const userPrompt = aiPromptInput.value.trim();
-                if (!userPrompt) {
-                    aiResultContainer.innerHTML = '<p class="text-red-400">Please enter some keywords to design a game.</p>';
-                    return;
-                }
+      renderer.render(scene, cam);
+      drawLidarAnd3DGS(t, dt);
+    }
 
-                aiLoader.style.display = 'flex';
-                aiResultContainer.innerHTML = '';
-                
-                const fullPrompt = `
-                    You are a creative game designer for JC Arena, a futuristic drone entertainment company.
-                    A user wants you to invent a new drone game based on their keywords.
-                    User's keywords: "${userPrompt}"
+    onScroll();
+    animate();
 
-                    Based on these keywords, create a compelling game concept. The response should be formatted with the following sections:
-
-                    ### Game Title
-                    (A catchy, futuristic name for the game)
-
-                    #### Objective
-                    (A clear, one or two-sentence summary of how to win)
-
-                    #### Rules
-                    (A bulleted list of 3-5 key rules for gameplay)
-
-                    #### Unique Twist
-                    (A special feature or rule that makes this game unique and exciting)
-                `;
-
-                try {
-                    const generatedText = await callGeminiAPI(fullPrompt);
-                    let htmlResult = generatedText
-                        .replace(/### (.*)/g, '<h3>$1</h3>')
-                        .replace(/#### (.*)/g, '<h4>$1</h4>')
-                        .replace(/\* (.*)/g, '<li>$1</li>')
-                        .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-                        .replace(/\n/g, '<br>');
-
-                    aiResultContainer.innerHTML = htmlResult;
-                } catch (error) {
-                    console.error("Gemini API Error:", error);
-                    aiResultContainer.innerHTML = '<p class="text-red-400">Sorry, we couldn\'t generate a game concept right now. Please try again later.</p>';
-                } finally {
-                    aiLoader.style.display = 'none';
-                }
-            });
-        }
-        
-        async function callGeminiAPI(prompt, retries = 3, delay = 1000) {
-            const apiKey = ""; // Provided by environment
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-            const payload = { contents: [{ parts: [{ text: prompt }] }] };
-
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                    
-                    const result = await response.json();
-                    
-                    if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
-                        return result.candidates[0].content.parts[0].text;
-                    } else {
-                        throw new Error("Invalid API response structure");
-                    }
-                } catch (error) {
-                    console.error(`Attempt ${i + 1} failed. Retrying in ${delay}ms...`, error);
-                    if (i < retries - 1) {
-                        await new Promise(resolve => setTimeout(resolve, delay));
-                        delay *= 2;
-                    } else {
-                        throw error;
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- YouTube IFrame API Logic -->
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        var player;
-        var playerReady = false;
-
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('yt-player', {
-                events: {
-                    'onReady': onPlayerReady
-                }
-            });
-        }
-
-        function onPlayerReady(event) {
-            playerReady = true;
-            event.target.setVolume(30);
-            event.target.unMute();
-            
-            // Set up Intersection Observer once player is ready
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        player.playVideo();
-                    } else {
-                        player.pauseVideo();
-                    }
-                });
-            }, { threshold: 0.3 }); // Play when 30% of the section is visible
-
-            const sphereSection = document.getElementById('jc-sphere');
-            if (sphereSection) {
-                observer.observe(sphereSection);
-            }
-        }
-    </script>
+    window.addEventListener('resize', () => {
+      resizePortalCanvas();
+      sizeTechCanvases();
+      cam.aspect = window.innerWidth / window.innerHeight;
+      cam.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
 </body>
 </html>
