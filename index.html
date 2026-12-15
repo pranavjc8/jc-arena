@@ -1193,12 +1193,12 @@
     //    zone (Entrance -> Football -> Racing -> Drone Laser Tag -> VIP -> STEM)!
     // =========================================================================
     const PORTAL_WORLDS = [
-      { src: './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2',      label: '01 GRAND ENTRANCE',   ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.635, hy: 0.455 },
-      { src: './assets/panos/pano_02_football.jpg?v=20261208_omonly2',   label: '02 DRONE FOOTBALL',   ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.34,  hy: 0.39  },
-      { src: './assets/panos/pano_03_racing.jpg?v=20261208_omonly2',     label: '03 NEON TUBE RACING', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.66,  hy: 0.56  },
-      { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4', label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
-      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
-      { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', label: '06 CAFÉ, VR & STEM', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
+      { src: './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2',      mobileSrc: './assets/mobile/mobile_01_dome.jpg?v=20261215_m1',         label: '01 GRAND ENTRANCE',   ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.635, hy: 0.455 },
+      { src: './assets/panos/pano_02_football.jpg?v=20261208_omonly2',   mobileSrc: './assets/mobile/mobile_02_football.jpg?v=20261215_m1',     label: '02 DRONE FOOTBALL',   ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.34,  hy: 0.39  },
+      { src: './assets/panos/pano_03_racing.jpg?v=20261208_omonly2',     mobileSrc: './assets/mobile/mobile_03_racing.jpg?v=20261215_m1',       label: '03 NEON TUBE RACING', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.66,  hy: 0.56  },
+      { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    mobileSrc: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
+      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      mobileSrc: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
+      { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', mobileSrc: './assets/mobile/mobile_06_cafe_vr_stem.jpg?v=20261215_m1', label: '06 CAFÉ, VR & STEM', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
     ];
 
     const ueCanvas = document.getElementById('ue5-canvas');
@@ -1220,8 +1220,8 @@
       if (!img || !img.complete || !img.naturalWidth) return;
       const cw = ueCanvas.width, ch = ueCanvas.height;
       const iw = img.naturalWidth, ih = img.naturalHeight;
-      if (ch > cw) {
-        // Portrait mobile: fit full 16:9 width with ZERO left/right cropping over a clean twilight-charcoal gradient (no ghost duplicates)!
+      if (ch > cw && iw > ih) {
+        // Portrait mobile displaying a 16:9 fallback image: fit full width with zero cropping over clean twilight gradient
         const bgG = ueCtx.createLinearGradient(0, 0, 0, ch);
         bgG.addColorStop(0, '#071124');
         bgG.addColorStop(0.45, '#09152a');
@@ -1237,7 +1237,6 @@
         const dy = (ch - dh) * 0.44 + panY * ch * 0.22;
         ueCtx.drawImage(img, dx, dy, dw, dh);
 
-        // Soft seamless gradient feather at top & bottom of the 16:9 frame so it melts cleanly into the twilight sky/floor
         const fadeH = Math.max(26, dh * 0.16);
         const topG = ueCtx.createLinearGradient(0, dy - 2, 0, dy + fadeH);
         topG.addColorStop(0, '#071124');
@@ -1251,6 +1250,7 @@
         ueCtx.fillStyle = botG;
         ueCtx.fillRect(0, dy + dh - fadeH, cw, fadeH + 4);
       } else {
+        // Native aspect match (16:9 on desktop OR native 9:16 on portrait mobile): 100% full-bleed!
         const scale = Math.max(cw / iw, ch / ih) * zoom;
         const dw = iw * scale, dh = ih * scale;
         const dx = (cw - dw) * 0.5 + panX * cw;
@@ -1350,20 +1350,28 @@
       }
     }
 
-    PORTAL_WORLDS.forEach((w, i) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = w.src;
-      img.onload = () => {
-        worldImgs[i] = img;
-        worldsLoaded++;
-        if (statusEl) {
-          statusEl.textContent = worldsLoaded >= PORTAL_WORLDS.length
-            ? 'HOOP PORTAL WARP • 6 WORLDS LIVE'
-            : `HOOP PORTAL WARP • ${worldsLoaded}/${PORTAL_WORLDS.length}`;
-        }
-      };
-    });
+    let loadedPortrait = null;
+    function loadPortalWorldImages() {
+      const wantPortrait = window.innerHeight > window.innerWidth;
+      if (loadedPortrait === wantPortrait) return;
+      loadedPortrait = wantPortrait;
+      worldsLoaded = 0;
+      PORTAL_WORLDS.forEach((w, i) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = (wantPortrait && w.mobileSrc) ? w.mobileSrc : w.src;
+        img.onload = () => {
+          worldImgs[i] = img;
+          worldsLoaded++;
+          if (statusEl) {
+            statusEl.textContent = worldsLoaded >= PORTAL_WORLDS.length
+              ? 'HOOP PORTAL WARP • 6 WORLDS LIVE'
+              : `HOOP PORTAL WARP • ${worldsLoaded}/${PORTAL_WORLDS.length}`;
+          }
+        };
+      });
+    }
+    loadPortalWorldImages();
 
     // =========================================================================
     // 2. REAL 3D OM SPHERE GLIDING SMOOTHLY ACROSS EVERY FULL-SCREEN SECTION
@@ -2143,6 +2151,7 @@
 
     window.addEventListener('resize', () => {
       resizePortalCanvas();
+      loadPortalWorldImages();
       sizeTechCanvases();
       cam.aspect = window.innerWidth / window.innerHeight;
       cam.updateProjectionMatrix();
