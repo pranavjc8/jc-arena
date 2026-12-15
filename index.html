@@ -139,6 +139,31 @@
       border-color: var(--blue); box-shadow: 0 0 24px rgba(0, 200, 255, 0.35);
       transform: translateY(-1px);
     }
+    .mob-menu-btn {
+      display: none; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      background: rgba(14, 16, 26, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 200, 255, 0.48); color: #fff; font-size: 0.72rem; font-weight: 600;
+    }
+    .mob-drawer {
+      position: fixed; top: 56px; left: 12px; right: 12px; z-index: 120;
+      display: none; flex-direction: column; gap: 8px; padding: 14px;
+      border-radius: 18px; background: rgba(7, 9, 16, 0.96); backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 200, 255, 0.34);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 200, 255, 0.14);
+    }
+    .mob-drawer.is-open { display: flex; }
+    .mob-drawer a {
+      display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px;
+      border-radius: 12px; text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      color: #f1f5f9; background: rgba(18, 22, 36, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mob-drawer a:active { border-color: var(--blue); background: rgba(0, 200, 255, 0.16); }
+    .mob-orbit-hint {
+      display: none; padding: 4px 11px; border-radius: 999px;
+      background: rgba(8, 10, 18, 0.82); border: 1px solid rgba(0, 200, 255, 0.36);
+      color: #7dd3fc; font-size: 0.60rem; letter-spacing: 0.08em;
+    }
 
     /* Minimal Right-Side Vertical Zone Rail */
     .zone-rail {
@@ -521,19 +546,15 @@
     }
     @media (max-width: 860px) {
       header {
-        height: 56px; padding: 0 12px; gap: 10px;
-        background: linear-gradient(180deg, rgba(5, 5, 7, 0.90), rgba(5, 5, 7, 0.25));
+        height: 56px; padding: 0 14px; gap: 10px;
+        background: linear-gradient(180deg, rgba(5, 5, 7, 0.92), rgba(5, 5, 7, 0.30));
       }
-      .brand { flex-shrink: 0; gap: 6px; }
-      .brand-emblem { height: 24px; }
-      .brand-lockup { height: 16px; }
-      .header-meta {
-        flex: 1; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; gap: 6px; padding: 2px 0;
-      }
-      .header-meta::-webkit-scrollbar { display: none; }
-      .nav-cta { height: 29px; padding: 0 10px; font-size: 0.66rem; }
-      .btn-ico { width: 12px; height: 12px; }
+      .brand { flex-shrink: 0; gap: 7px; }
+      .brand-emblem { height: 26px; }
+      .brand-lockup { height: 17px; }
+      .header-meta { display: none; }
+      .mob-menu-btn { display: inline-flex; }
+      .mob-orbit-hint { display: inline-flex; }
     }
     @media (max-width: 768px) {
       .engine-pill { display: none; }
@@ -568,7 +589,7 @@
       .game-card.is-featured img { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; object-fit: contain; background: #06070d; }
       .game-card.is-featured .game-body { padding: 14px 16px; }
       .game-card.is-featured .game-body h3 { font-size: 1.15rem; }
-      .lidar-3dgs-stage { height: 320px; border-radius: 14px; touch-action: none; }
+      .lidar-3dgs-stage { height: 320px; border-radius: 14px; touch-action: pan-y; }
       .l3d-hud-top { top: 8px; left: 8px; right: 8px; gap: 5px; }
       .l3d-badge { font-size: 0.56rem; padding: 4px 8px; }
       .l3d-hud-bot { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
@@ -590,7 +611,7 @@
       .modal-card { padding: 20px 16px; max-height: 90svh; overflow-y: auto; }
       .ue-grid { grid-template-columns: 1fr; }
       .lightbox { padding: 12px; }
-      #om-overlay.is-interactive { touch-action: none; }
+      #om-overlay.is-interactive { touch-action: pan-y; }
     }
   </style>
 </head>
@@ -643,7 +664,21 @@
         JC Aerospace
       </a>
     </div>
+    <button type="button" class="mob-menu-btn" id="mob-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+      <svg class="btn-ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu
+    </button>
   </header>
+
+  <nav class="mob-drawer" id="mob-drawer" aria-label="Mobile Navigation">
+    <a href="#s-6"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3v18"/></svg> 3D Orbit — OM SPHERE</a>
+    <a href="#s-7"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M3 18h18M4 18a8 8 0 0 1 16 0M12 10v8M7 13l5-3 5 3"/></svg> Venues &amp; Mega Flagship</a>
+    <a href="#s-8"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg> OM Sphere Games</a>
+    <a href="#s-9"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M12 12l6-6M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/></svg> LiDAR &amp; Live 3DGS</a>
+    <a href="#s-10"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Real-World OM Apps</a>
+    <a href="#s-11" style="border-color:rgba(0,200,255,0.45); background:linear-gradient(90deg, rgba(0,200,255,0.16), rgba(168,85,247,0.18));"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M16 11l2-2a3 3 0 0 0-4.2-4.2L11 7.5 8.2 4.8A3 3 0 0 0 4 9l7.5 7.5a2 2 0 0 0 2.8 0L20 10.8"/></svg> Partner / Franchise</a>
+    <a href="https://jcaerospace.in/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> Visit JC Aerospace ↗</a>
+  </nav>
 
   <nav class="zone-rail" aria-label="Arena Sections">
     <button type="button" class="rail-dot is-active" data-goto="0" title="Grand Entrance"></button>
@@ -719,6 +754,7 @@
       </div>
 
       <div class="studio-bottom">
+        <div class="mob-orbit-hint mono">2 FINGERS TO ORBIT 360° • 1 FINGER TO SCROLL</div>
         <div class="dock">
           <button type="button" class="dock-btn is-active" id="m-hover">
             <svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
@@ -1200,8 +1236,8 @@
       { src: './assets/official/jc_dome_hero_4k.jpg?v=20261215_v2',      mobileSrc: './assets/mobile/mobile_01_dome.jpg?v=20261215_m1',         label: '01 GRAND ENTRANCE',   ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.635, hy: 0.455 },
       { src: './assets/panos/pano_02_football.jpg?v=20261208_omonly2',   mobileSrc: './assets/mobile/mobile_02_football.jpg?v=20261215_m1',     label: '02 DRONE FOOTBALL',   ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.34,  hy: 0.39  },
       { src: './assets/panos/pano_03_racing.jpg?v=20261208_omonly2',     mobileSrc: './assets/mobile/mobile_03_racing.jpg?v=20261215_m1',       label: '03 NEON TUBE RACING', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.66,  hy: 0.56  },
-      { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    mobileSrc: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
-      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      mobileSrc: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
+      { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    mobileSrc: './assets/mobile/mobile_04_lasertag.jpg?v=20261215_m2',     label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
+      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      mobileSrc: './assets/mobile/mobile_05_vip.jpg?v=20261215_m2',          label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
       { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', mobileSrc: './assets/mobile/mobile_06_cafe_vr_stem.jpg?v=20261215_m1', label: '06 CAFÉ, VR & STEM', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
     ];
 
@@ -1909,17 +1945,38 @@
     let l3dDrag = false, l3dPX = 0, l3dPY = 0, l3dSimTime = 0;
 
     l3dEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.dock')) return;
+      if (e.target.closest('.dock') || e.pointerType === 'touch') return;
       l3dDrag = true; l3dPX = e.clientX; l3dPY = e.clientY; l3dEl.setPointerCapture(e.pointerId);
     });
     l3dEl.addEventListener('pointermove', (e) => {
-      if (!l3dDrag) return;
+      if (!l3dDrag || e.pointerType === 'touch') return;
       const dx = e.clientX - l3dPX, dy = e.clientY - l3dPY; l3dPX = e.clientX; l3dPY = e.clientY;
       l3dYaw -= dx * 0.008;
       l3dPitch = Math.max(0.10, Math.min(1.15, l3dPitch + dy * 0.006));
     });
-    l3dEl.addEventListener('pointerup', () => { l3dDrag = false; });
+    l3dEl.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') l3dDrag = false; });
     l3dEl.addEventListener('pointercancel', () => { l3dDrag = false; });
+
+    let l3dTwoF = false;
+    l3dEl.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.dock')) return;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        l3dTwoF = true; l3dDrag = true;
+        l3dPX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        l3dPY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+      } else { l3dTwoF = false; l3dDrag = false; }
+    }, { passive: false });
+    l3dEl.addEventListener('touchmove', (e) => {
+      if (!l3dTwoF || e.touches.length !== 2) return;
+      e.preventDefault();
+      const nx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+      const ny = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+      const dx = nx - l3dPX, dy = ny - l3dPY; l3dPX = nx; l3dPY = ny;
+      l3dYaw -= dx * 0.009;
+      l3dPitch = Math.max(0.10, Math.min(1.15, l3dPitch + dy * 0.007));
+    }, { passive: false });
+    l3dEl.addEventListener('touchend', (e) => { if (e.touches.length < 2) { l3dTwoF = false; l3dDrag = false; } });
 
     document.querySelectorAll('[data-l3d]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -2037,18 +2094,60 @@
     }
 
     // Interactive 360° Orbit on final OM SPHERE Studio stage
+    // Desktop: 1-button mouse drag | Mobile Touch: 2-finger drag ONLY (so 1-finger always scrolls smoothly!)
     omHost.addEventListener('pointerdown', (e) => {
-      if (!studioActive) return;
+      if (!studioActive || e.pointerType === 'touch') return;
       drag = true; px = e.clientX; py = e.clientY; omHost.setPointerCapture(e.pointerId);
     });
     omHost.addEventListener('pointermove', (e) => {
-      if (!drag) return;
+      if (!drag || e.pointerType === 'touch') return;
       const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
       sVY = dx * 0.011; sVP = dy * 0.008;
       sYaw += sVY; sPitch = Math.max(-1.35, Math.min(1.35, sPitch + sVP));
     });
-    omHost.addEventListener('pointerup', () => { drag = false; });
+    omHost.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') drag = false; });
     omHost.addEventListener('pointercancel', () => { drag = false; });
+
+    let twoFingerDrag = false, tfX = 0, tfY = 0;
+    omHost.addEventListener('touchstart', (e) => {
+      if (!studioActive) return;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        twoFingerDrag = true; drag = true;
+        tfX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        tfY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+      } else {
+        twoFingerDrag = false; drag = false;
+      }
+    }, { passive: false });
+    omHost.addEventListener('touchmove', (e) => {
+      if (!studioActive || !twoFingerDrag || e.touches.length !== 2) return;
+      e.preventDefault();
+      const nx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+      const ny = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+      const dx = nx - tfX, dy = ny - tfY; tfX = nx; tfY = ny;
+      sVY = dx * 0.013; sVP = dy * 0.010;
+      sYaw += sVY; sPitch = Math.max(-1.35, Math.min(1.35, sPitch + sVP));
+    }, { passive: false });
+    omHost.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) { twoFingerDrag = false; drag = false; }
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobBtn = document.getElementById('mob-menu-btn');
+    const mobDrawer = document.getElementById('mob-drawer');
+    if (mobBtn && mobDrawer) {
+      mobBtn.addEventListener('click', () => {
+        const open = mobDrawer.classList.toggle('is-open');
+        mobBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          mobDrawer.classList.remove('is-open');
+          mobBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
 
     function setMode(m) {
       studioMode = m;
