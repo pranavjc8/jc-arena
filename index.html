@@ -139,26 +139,6 @@
       border-color: var(--blue); box-shadow: 0 0 24px rgba(0, 200, 255, 0.35);
       transform: translateY(-1px);
     }
-    .mob-menu-btn {
-      display: none; align-items: center; justify-content: center; gap: 6px;
-      height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer;
-      background: rgba(14, 16, 26, 0.88); backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 200, 255, 0.48); color: #fff; font-size: 0.72rem; font-weight: 600;
-    }
-    .mob-drawer {
-      position: fixed; top: 56px; left: 12px; right: 12px; z-index: 120;
-      display: none; flex-direction: column; gap: 8px; padding: 14px;
-      border-radius: 18px; background: rgba(7, 9, 16, 0.96); backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 200, 255, 0.34);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 200, 255, 0.14);
-    }
-    .mob-drawer.is-open { display: flex; }
-    .mob-drawer a {
-      display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px;
-      border-radius: 12px; text-decoration: none; font-size: 0.84rem; font-weight: 600;
-      color: #f1f5f9; background: rgba(18, 22, 36, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .mob-drawer a:active { border-color: var(--blue); background: rgba(0, 200, 255, 0.16); }
     .mob-orbit-hint {
       display: none; padding: 4px 11px; border-radius: 999px;
       background: rgba(8, 10, 18, 0.82); border: 1px solid rgba(0, 200, 255, 0.36);
@@ -546,38 +526,49 @@
     }
     @media (max-width: 860px) {
       header {
-        height: 56px; padding: 0 14px; gap: 10px;
-        background: linear-gradient(180deg, rgba(5, 5, 7, 0.92), rgba(5, 5, 7, 0.30));
+        height: auto; padding: 8px 10px 6px;
+        flex-direction: column; align-items: center; gap: 6px;
+        background: linear-gradient(180deg, rgba(5, 5, 7, 0.94) 0%, rgba(5, 5, 7, 0.72) 78%, rgba(5, 5, 7, 0) 100%);
       }
-      .brand { flex-shrink: 0; gap: 7px; }
-      .brand-emblem { height: 26px; }
-      .brand-lockup { height: 17px; }
-      .header-meta { display: none; }
-      .mob-menu-btn { display: inline-flex; }
+      .brand { flex-shrink: 0; gap: 6px; }
+      .brand-emblem { height: 22px; }
+      .brand-lockup { height: 15px; }
+      .header-meta {
+        display: flex; flex-wrap: wrap; justify-content: center;
+        gap: 5px; width: 100%;
+      }
+      .header-meta .nav-cta {
+        height: 26px; padding: 0 8px; font-size: 0.61rem; gap: 4px;
+      }
+      .header-meta .btn-ico { width: 11px; height: 11px; }
       .mob-orbit-hint { display: inline-flex; }
     }
     @media (max-width: 768px) {
       .engine-pill { display: none; }
       .zone-rail { display: none; }
-      header { height: 54px; padding: 0 12px; gap: 10px; }
-      .brand-emblem { height: 24px; }
-      .brand-lockup { height: 15px; }
-      .nav-cta { height: 29px; padding: 0 10px; font-size: 0.66rem; gap: 5px; }
-      .btn-ico { width: 12px; height: 12px; }
       .portal-section { height: 74svh; min-height: 440px; padding: 0 18px 36px; }
       .portal-section.is-hero { height: 88svh; min-height: 520px; padding: 0 16px 52px !important; }
       .portal-section.is-hero h1 { font-size: 1.25rem !important; letter-spacing: 0.07em !important; }
       .scroll-cue { font-size: 0.64rem; bottom: 18px; }
-      .studio-section { height: 100svh; min-height: 580px; padding: 66px 14px 18px; }
-      .studio-head h2 { font-size: 1.7rem; }
-      .dock { border-radius: 16px; padding: 8px 10px; gap: 5px; justify-content: center; }
-      .dock-btn { height: 30px; padding: 0 10px; font-size: 0.68rem; }
+      .studio-section { height: 100svh; min-height: 580px; padding: 92px 14px 18px; }
+      .studio-head h2 { font-size: 1.65rem; }
+      .dock { border-radius: 16px; padding: 7px 8px; gap: 5px; justify-content: center; width: 100%; }
+      .dock-btn { height: 28px; padding: 0 9px; font-size: 0.64rem; gap: 4px; }
       .dock-sep { display: none; }
-      .contact-strip { border-radius: 14px; font-size: 0.66rem; padding: 7px 12px; gap: 8px; }
+      .contact-strip { border-radius: 14px; font-size: 0.64rem; padding: 7px 12px; gap: 8px; }
       .showcase-band { padding: 40px 14px !important; }
       .band-head { gap: 10px; margin-bottom: 16px !important; }
-      .tier-tabs { width: 100%; }
-      .tier-tab { flex: 1; font-size: 0.68rem; padding: 8px 10px; text-align: center; }
+      .tier-tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+        width: 100%; padding: 4px; border-radius: 14px;
+      }
+      .tier-tab {
+        padding: 8px 6px; font-size: 0.62rem; line-height: 1.2;
+        text-align: center; border-radius: 10px; white-space: normal;
+      }
+      .metric-bar { gap: 6px; width: 100%; }
+      .metric-chip { font-size: 0.62rem; padding: 5px 8px; }
+      .partner-hero .nav-cta { height: 34px !important; padding: 0 12px !important; font-size: 0.68rem !important; flex: 1 1 auto; justify-content: center; }
       .venue-stage { border-radius: 14px; }
       .venue-stage img { width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 0; max-height: none; object-fit: contain; background: #06070d; }
       .venue-meta { padding: 12px 14px; }
@@ -664,29 +655,15 @@
         JC Aerospace
       </a>
     </div>
-    <button type="button" class="mob-menu-btn" id="mob-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-      <svg class="btn-ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      Menu
-    </button>
   </header>
-
-  <nav class="mob-drawer" id="mob-drawer" aria-label="Mobile Navigation">
-    <a href="#s-6"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3v18"/></svg> 3D Orbit — OM SPHERE</a>
-    <a href="#s-7"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M3 18h18M4 18a8 8 0 0 1 16 0M12 10v8M7 13l5-3 5 3"/></svg> Venues &amp; Mega Flagship</a>
-    <a href="#s-8"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg> OM Sphere Games</a>
-    <a href="#s-9"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M12 12l6-6M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/></svg> LiDAR &amp; Live 3DGS</a>
-    <a href="#s-10"><svg class="btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Real-World OM Apps</a>
-    <a href="#s-11" style="border-color:rgba(0,200,255,0.45); background:linear-gradient(90deg, rgba(0,200,255,0.16), rgba(168,85,247,0.18));"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M16 11l2-2a3 3 0 0 0-4.2-4.2L11 7.5 8.2 4.8A3 3 0 0 0 4 9l7.5 7.5a2 2 0 0 0 2.8 0L20 10.8"/></svg> Partner / Franchise</a>
-    <a href="https://jcaerospace.in/" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14L21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg> Visit JC Aerospace ↗</a>
-  </nav>
 
   <nav class="zone-rail" aria-label="Arena Sections">
     <button type="button" class="rail-dot is-active" data-goto="0" title="Grand Entrance"></button>
     <button type="button" class="rail-dot" data-goto="1" title="OM Sphere Football"></button>
     <button type="button" class="rail-dot" data-goto="2" title="Neon Hoop Racing"></button>
     <button type="button" class="rail-dot" data-goto="3" title="Drone-vs-Drone Laser Combat"></button>
-    <button type="button" class="rail-dot" data-goto="4" title="Glass VIP Skywalk"></button>
-    <button type="button" class="rail-dot" data-goto="5" title="Café Lounge, VR & STEM Lab"></button>
+    <button type="button" class="rail-dot" data-goto="4" title="Café Lounge"></button>
+    <button type="button" class="rail-dot" data-goto="5" title="VR & STEM Lab"></button>
     <button type="button" class="rail-dot" data-goto="6" title="OM Sphere 3D"></button>
     <button type="button" class="rail-dot" data-goto="7" title="Mega & Urban Flagship Venues"></button>
     <button type="button" class="rail-dot" data-goto="8" title="All OM Sphere Games"></button>
@@ -730,16 +707,16 @@
     <section class="portal-section" id="s-4" data-sec="4">
       <div class="caption">
         <div class="cap-index mono"><span class="cap-line"></span> 05 / LEVEL-2 MEZZANINE</div>
-        <h2 class="display">GLASS VIP SKYWALK</h2>
-        <p>Elevated spectator lounge above every flight court.</p>
+        <h2 class="display">CAFÉ LOUNGE</h2>
+        <p>Elevated glass café lounge overlooking every live OM SPHERE match.</p>
       </div>
     </section>
 
     <section class="portal-section" id="s-5" data-sec="5">
       <div class="caption">
         <div class="cap-index mono"><span class="cap-line"></span> 06 / NORTH CONCOURSE</div>
-        <h2 class="display">CAFÉ LOUNGE, VR &amp; STEM</h2>
-        <p>Artisan Café Lounge, Unreal Engine 5.8 VR pods, and 6DoF drone lab.</p>
+        <h2 class="display">VR &amp; STEM LAB</h2>
+        <p>Unreal Engine 5.8 VR simulator pods and hands-on 6DoF drone lab.</p>
       </div>
     </section>
 
@@ -803,9 +780,9 @@
 
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
           <div class="tier-tabs">
-            <button type="button" class="tier-tab is-active" id="tab-mega">Mega Flagship (400,000 sq. ft. • Dome)</button>
-            <button type="button" class="tier-tab" id="tab-dome">Geodesic Dome Exterior</button>
-            <button type="button" class="tier-tab" id="tab-flagship">Urban Flagship (10,000 sq. ft. • 1 Level)</button>
+            <button type="button" class="tier-tab is-active" id="tab-mega">Mega Flagship 400K</button>
+            <button type="button" class="tier-tab" id="tab-dome">Geodesic Dome</button>
+            <button type="button" class="tier-tab" id="tab-flagship">Urban Flagship 10K</button>
           </div>
           <div class="metric-bar mono" id="tier-metrics" style="margin-bottom:14px;">
             <span class="metric-chip"><b>3 Stories</b> • Geodesic Glass Dome</span>
@@ -840,9 +817,9 @@
             <img src="./assets/panos/pano_05_vip.jpg?v=20261208_omonly2" alt="VIP Mezzanine" loading="lazy" />
             <span>05 VIP Skywalk</span>
           </div>
-          <div class="thumb-card" data-lb="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" data-cap="06 // North Concourse — JC Café Lounge, 6 VR Simulator Pods & Glass STEM Lab.">
-            <img src="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" alt="Café Lounge VR STEM Lab" loading="lazy" />
-            <span>06 Café Lounge, VR &amp; STEM</span>
+          <div class="thumb-card" data-lb="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" data-cap="06 // North Concourse — 6 OpenXR VR Simulator Pods & Glass STEM Lab.">
+            <img src="./assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2" alt="VR & STEM Lab" loading="lazy" />
+            <span>06 VR &amp; STEM Lab</span>
           </div>
         </div>
 
@@ -1237,8 +1214,8 @@
       { src: './assets/panos/pano_02_football.jpg?v=20261208_omonly2',   mobileSrc: './assets/mobile/mobile_02_football.jpg?v=20261215_m1',     label: '02 DRONE FOOTBALL',   ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.34,  hy: 0.39  },
       { src: './assets/panos/pano_03_racing.jpg?v=20261208_omonly2',     mobileSrc: './assets/mobile/mobile_03_racing.jpg?v=20261215_m1',       label: '03 NEON TUBE RACING', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.66,  hy: 0.56  },
       { src: './assets/official/om_drone_lasertag.jpg?v=20261215_v4',    mobileSrc: './assets/mobile/mobile_04_lasertag.jpg?v=20261215_m2',     label: '04 DRONE LASER TAG',  ringHex: '#a855f7', glow: 'rgba(168, 85, 247, 0.88)', hx: 0.36,  hy: 0.38  },
-      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      mobileSrc: './assets/mobile/mobile_05_vip.jpg?v=20261215_m2',          label: '05 GLASS VIP LOUNGE', ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
-      { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', mobileSrc: './assets/mobile/mobile_06_cafe_vr_stem.jpg?v=20261215_m1', label: '06 CAFÉ, VR & STEM', ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
+      { src: './assets/official/jc_vip_om_games.jpg?v=20261215_v3',      mobileSrc: './assets/mobile/mobile_05_vip.jpg?v=20261215_m2',          label: '05 CAFÉ LOUNGE',      ringHex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.88)', hx: 0.62,  hy: 0.50  },
+      { src: './assets/panos/pano_06_cafe_vr_stem.jpg?v=20261208_omonly2', mobileSrc: './assets/mobile/mobile_06_cafe_vr_stem.jpg?v=20261215_m1', label: '06 VR & STEM LAB',   ringHex: '#00d4ff', glow: 'rgba(0, 212, 255, 0.90)',  hx: 0.50,  hy: 0.48  },
     ];
 
     const ueCanvas = document.getElementById('ue5-canvas');
